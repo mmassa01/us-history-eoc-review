@@ -272,20 +272,71 @@ function progressPage(){
     </dialog></section>`;
   return head("Student tracker","My progress","Your saved work, first scores and follow-up practice.")+section(guidance+reset+`<div class="layout"><div>${panel(`<h2>Investigations</h2>${progress(completed(),cases.length,`${completed()} of ${cases.length} independent checks completed`)}<ul class="rows">${cases.map(c=>{const r=record(c.id);return `<li class="row"><div><a href="#${routeCase(c.id)}">${e(c.title)}</a><br><span class="muted">SSUSH${c.id} · ${r.first?(r.first.correct?"Correct on first check":"Missed on first check"):r.stage?stageLabels[r.stage]:"Ready to start"}</span>${saved.retry[c.id]?.mastered?` · <span class="tag">Follow-up correct</span>`:""}</div>${missed.has(c.id)?link(`retry/${c.id}`,"Revisit this skill","alt"):""}${missedContext.has(c.id)?link(routeCase(c.id,0),"Review case context","alt"):""}</li>`;}).join("")}</ul>`)}</div><aside>${panel(`<h3>Group and solo tickets</h3><p>${Object.values(saved.groups||{}).filter(s=>s.complete).length} group sessions completed in this browser.</p><p>${Object.values(saved.tickets||{}).filter(s=>s.first).length} private exit tickets submitted in this browser.</p>${link("groups","Group sessions","alt")}`)}${panel(`<h3>Practice scores</h3>${Object.entries(forms).map(([id,f])=>`<p><a href="#exam/${id}">${e(f.title)}</a><br>${saved.forms[id]?.result?`${saved.forms[id].result.points} of ${f.items.reduce((n,q)=>n+q.points,0)} points`:saved.forms[id]?"In progress":"Ready to start"}</p>`).join("")}`)}</aside></div>`);
 }
+const teacherPlaybook=window.HISTORY_TEACHER_PLAYBOOK;
+const teacherPlan=length=>teacherPlaybook.plans[length]||teacherPlaybook.plans[45];
+function teacherSchedule(length){
+  return `<table class="teacher-schedule"><caption>${length}-minute class</caption><thead><tr><th scope="col">Elapsed minutes</th><th scope="col">Student phase</th><th scope="col">What you do</th></tr></thead>
+    <tbody>${teacherPlan(length).map(([minutes,step,action])=>`<tr${step==="Private exit ticket"?' class="teacher-ticket-row"':""}><td>${e(minutes)}</td><th scope="row">${e(step)}</th><td>${e(action)}</td></tr>`).join("")}</tbody></table>`;
+}
 function teachers(){
-  return head("Assignment guide","Teach with The Evidence Files","Assign an era, a specific investigation, or the full review.")+section(`<div class="layout"><div>${panel(`<h2>Five-day group review plan</h2><p>Open one session on a shared device per table. Start each step with the table directions. Use the case videos and narration where provided, circulate with the teacher questions, then collect the individual exit ticket.</p><p><a href="#groups">Open all group sessions</a></p><ol>${eras.map(([title,full,from,to,weight],i)=>`<li><a href="#group/${groupAnchors[i]}">${title} group session</a> · ${weight}% of exam points. Assign this investigation and target the other ${full.toLowerCase()} standards from the diagnostic. <span class="muted">SSUSH${from}–${to}.</span></li>`).join("")}</ol><p>Allow about 25 to 35 minutes per day. Ask tables to signal red for help, yellow for a quick check, and green when they can defend their claim. Visit red tables first. Assign the independent forms in separate sessions. Have students return to a missed standard before taking the second form.</p><div class="actions">${link("exam/diagnostic","Open diagnostic","alt")}<button class="btn alt" data-act="print">Print this guide</button></div>`)}${groupTeacherKey()}${teacherBriefs()}${panel(`<h2>Writing rubric</h2><ol><li><b>Claim.</b> Answers the investigation question and names the relevant historical relationship.</li><li><b>Evidence.</b> Cites a specific, accurate source line that supports the claim.</li><li><b>Reasoning.</b> Explains how the evidence supports the claim and stays within what the source can establish.</li></ol><p>The local writing check validates the selected line and scans the paragraph for a source reference and reasoning cues. Review the strength of the argument using this rubric. Ask students to share their paragraph and print their progress when you need a record.</p>`)}${panel(`<h2>Standards and assignment links</h2><p>The lettered elements below have review notes. Each investigation teaches and assesses a selected reasoning target within its standard.</p>${cases.map(c=>`<details><summary>SSUSH${c.id} · ${e(c.title)}</summary><p>${link(routeCase(c.id,0),"Open investigation","alt")}</p><ul>${c.elements.map(([letter,copy])=>`<li><b>SSUSH${c.id}${e(letter)}</b> ${e(copy)}</li>`).join("")}</ul></details>`).join("")}`)}</div><aside>${panel(`<h3>Official materials</h3>${officialLinks()}`)}</aside></div>`);
+  const launch=panel(`<h2>Two-minute first-day launch</h2><p>Read this aloud once students can see their seat numbers.</p><ol class="teacher-launch">
+    ${teacherPlaybook.launch.map(([time,words])=>`<li><b>${e(time)}</b> ${e(words)}</li>`).join("")}</ol>`);
+  const pacing=panel(`<h2>Pacing and circulation</h2><p>Start the private exit ticket at <b>minute 31</b> in a 45-minute period and <b>minute 44</b> in a 90-minute block. Use the direct ticket link in your day sheet to start on time if a table is still writing.</p>
+    ${teacherSchedule(45)}${teacherSchedule(90)}<p>${e(teacherPlaybook.practiceNote)}</p>`);
+  const printing=panel(`<h2>Teacher print views</h2><p>Use the one-page day sheet while circulating. The master reference covers all 23 standards and the diagnostic and practice-form keys.</p>
+    <form id="teacher-day-form" class="teacher-picker">
+      <label for="teacher-case">Investigation</label><select id="teacher-case" name="case">${cases.map(c=>`<option value="${c.id}"${c.id===groupAnchors[0]?" selected":""}>SSUSH${c.id} · ${e(c.title)}</option>`).join("")}</select>
+      <label for="teacher-period">Class length</label><select id="teacher-period" name="period"><option value="45">45 minutes</option><option value="90">90 minutes</option></select>
+      <button class="btn" type="submit">Open one-page day sheet</button>
+    </form><div class="actions">${link("teacher-reference","Open master reference","alt")}</div>`);
+  const week=panel(`<h2>Five-day group review plan</h2><ol>${eras.map(([title,,from,to,weight],i)=>`<li><a href="#group/${groupAnchors[i]}">${e(title)} group session</a> · ${weight}% of exam points, SSUSH${from} through SSUSH${to}.</li>`).join("")}</ol><p>Use the diagnostic to target the other standards in each era and assign full practice forms in separate sessions.</p><div class="actions">${link("exam/diagnostic","Open diagnostic","alt")}${link("groups","Open all group sessions","alt")}</div>`);
+  const rubric=panel(`<h2>Writing rubric</h2><ol><li><b>Claim.</b> Answers the investigation question and names the relevant historical relationship.</li><li><b>Evidence.</b> Cites a specific, accurate source line that supports it.</li><li><b>Reasoning.</b> Explains the connection within what the source can establish.</li></ol><p>The local writing check flags the selected line, source reference, and explanation cues. Use this rubric to judge the strength of the argument.</p>`);
+  const assignment=panel(`<h2>Standards and assignment links</h2><p>Each investigation teaches and assesses a selected reasoning target within its standard.</p>${cases.map(c=>`<details><summary>SSUSH${c.id} · ${e(c.title)}</summary><p>${link(routeCase(c.id,0),"Open investigation","alt")}</p><ul>${c.elements.map(([letter,copy])=>`<li><b>SSUSH${c.id}${e(letter)}</b> ${e(copy)}</li>`).join("")}</ul></details>`).join("")}`);
+  return head("Classroom playbook","Teach with The Evidence Files","Launch the case, circulate with a purpose, and protect time for the independent exit ticket.")+
+    section(`<div class="teacher-guide">${launch}${pacing}${printing}${week}${rubric}${assignment}${panel(`<h2>Official materials</h2>${officialLinks()}`)}</div>`);
+}
+function teacherPrintActions(label){
+  return `<div class="actions teacher-print-actions">${link("teachers","Back to Teacher Guide","alt")}<button class="btn" type="button" data-act="print">${e(label)}</button></div>`;
+}
+const teacherLetter=index=>"ABCDEFGHIJKLMNOPQRSTUVWXYZ"[index];
+function teacherDay(id,period){
+  const c=find(id);
+  if(!c)return missing();
+  const length=period==="90"?90:45;
+  const q=groupTicket(id), brief=window.HISTORY_CASE_BRIEFS[id], evidence=c.writing.evidence[0];
+  const tools=`<div class="actions teacher-print-actions">${link(`group/${id}`,"Open group case","alt")}${link(`solo/${id}`,"Open direct private ticket","alt")}</div>`;
+  return section(`<article class="teacher-sheet teacher-day">
+    <header><p class="eyebrow">Classroom day sheet · ${length} minutes · SSUSH${id}</p><h1>${e(c.title)}</h1><p>${e(c.question)}</p></header>
+    ${teacherPrintActions("Print day sheet")}${tools}
+    <p><b>Launch.</b> Number seats 1 to 4. With three students, seat 3 also scribes. Rotate once before writing. Use one screen per table or individual devices for the ticket.</p>
+    ${teacherSchedule(length)}
+    <h2>At the table</h2><p><b>Ask.</b> ${e(checkpointPrompt(c))}</p><p><b>Add if needed.</b> ${e(brief.teacherCue)}</p>
+    <p><b>Look for.</b> ${e(c.writing.claim)} Line ${evidence+1}. ${e(c.source.lines[evidence])}</p>
+    <h2>Collect the private ticket</h2><p><b>Key.</b> ${teacherLetter(q.answer)}. ${e(q.choices[q.answer])} ${e(q.why)}</p>
+    <p>${e(teacherPlaybook.practiceNote)}</p>
+  </article>`);
+}
+function teacherReference(){
+  const entries=cases.map(c=>{
+    const id=c.id, brief=window.HISTORY_CASE_BRIEFS[id];
+    const keys=[["Guided",c.check],["Independent",exitItems[id]],["Group ticket",groupTicket(id)],["Retry",retryItems[id]]];
+    return `<tr data-teacher-standard="${id}"><th scope="row">SSUSH${id}<br>${e(c.title)}</th>
+      <td><b>Ask.</b> ${e(checkpointPrompt(c))}<br><b>Context.</b> ${e(brief.teacherCue)}</td>
+      <td><b>Form A.</b> ${e(brief.practiceTargets[0])}<br><b>Form B.</b> ${e(brief.practiceTargets[1])}</td>
+      <td>${keys.map(([label,q])=>`<span>${label} <b>${teacherLetter(q.answer)}</b></span>`).join("")}</td></tr>`;
+  }).join("");
+  const formKeys=Object.values(forms).map(form=>`<section class="teacher-form-key"><h3>${e(form.title)}</h3><ol>${form.items.map(q=>{
+    const answers=Array.isArray(q.answer)?q.answer:[q.answer];
+    return `<li>${answers.map(teacherLetter).join(q.type==="multi"?" + ":" / ")}</li>`;
+  }).join("")}</ol></section>`).join("");
+  return section(`<article class="teacher-sheet teacher-reference"><header><p class="eyebrow">Teacher copy</p><h1>Master classroom reference</h1>
+    <p>Use this with the Teacher Guide. Keep answer keys with the teacher until students have submitted.</p></header>${teacherPrintActions("Print master reference")}
+    <div class="teacher-reference-scroll" role="region" aria-label="All 23 standards" tabindex="0"><table><caption>Checkpoint prompts, Form A and B topics, and case keys</caption>
+    <thead><tr><th scope="col">Standard and case</th><th scope="col">Teacher drop-in</th><th scope="col">Study topics</th><th scope="col">Answer keys</th></tr></thead><tbody>${entries}</tbody></table></div>
+    <h2>Diagnostic and full practice-form keys</h2><p>Letters are option positions from the top. A plus sign lists all options for a multiple-select answer. A slash lists multipart answers in part order.</p>
+    <div class="teacher-form-keys">${formKeys}</div></article>`);
 }
 function officialLinks(){return `<ul><li>${external(official.blueprint,"GaDOE assessment blueprint")}</li><li>${external(official.standards,"Georgia U.S. History standards")}</li><li>${external(official.guide,"GaDOE study guide and sample questions")}</li><li>${external(official.testing,"Georgia online testing practice")}</li></ul>`;}
-function groupTeacherKey(){
-  return panel(`<h2>Group checkpoints and exit-ticket key</h2><p>Use the question at each table to hear students connect the source to the claim. Collect the private exit tickets before opening the answer key with students.</p>${groupAnchors.map(id=>{const c=find(id),q=groupTicket(id);return `<details><summary>${e(c.title)} · SSUSH${id}</summary><p><b>Ask the table.</b> ${e(checkpointPrompt(c))}</p><p><b>A defensible claim.</b> ${e(c.writing.claim)}</p><p><b>Text evidence.</b> Line ${c.writing.evidence[0]+1}. ${e(c.source.lines[c.writing.evidence[0]])}</p><p><b>Private exit ticket.</b> ${"ABCD"[q.answer]}. ${e(q.why)}</p></details>`;}).join("")}`);
-}
-function teacherBriefs(){
-  return panel(`<h2>Teacher Drop-In Guide</h2><p>All 23 prompts are arranged in standards order. Ask the checkpoint question after students give their evidence, then add the context if it helps.</p>${cases.map(c=>{
-    const brief=window.HISTORY_CASE_BRIEFS?.[c.id];
-    if(!brief)return "";
-    return `<details><summary>SSUSH${c.id} · ${e(c.title)}</summary><p><b>Checkpoint prompt.</b> ${e(checkpointPrompt(c))}</p><p><b>Teacher drop-in context.</b> ${e(brief.teacherCue)}</p><p><b>Form A study topic.</b> ${e(brief.practiceTargets[0])}<br><b>Form B study topic.</b> ${e(brief.practiceTargets[1])}</p></details>`;
-  }).join("")}`);
-}
 function sources(){
   return head("Reference desk","Sources and media","Read the original records and find the materials used in each investigation.")+section(`<div class="reading">${panel(`<h2>Exam alignment</h2>${officialLinks()}`)}${panel(`<h2>Images and films</h2><ul>${(window.HISTORY_ART||[]).map(([url,name])=>`<li>${external(url,name)}</li>`).join("")}</ul><p>The landing illustrations were AI-generated for this review. Instructional graphics show timelines and comparisons. Historical photographs, maps and documents have their own credits and dates.</p>`)}${panel(`<h2>Investigation sources</h2><ul>${cases.map(c=>`<li><a href="#${routeCase(c.id)}">SSUSH${c.id} · ${e(c.title)}</a> · ${external(c.source.url,c.source.title)} ${c.media?`· ${external(c.media.url,c.media.title)}`:""}</li>`).join("")}</ul>`)}</div>`);
 }
@@ -436,10 +487,10 @@ function handleGroup(button){
 const getRoute=()=>location.hash.slice(1).split("/");
 function render(options={}){
   const [route,id,stage]=getRoute();
-  const pages={home:overview,era:()=>eraPage(Number(id)),case:()=>casePage(id,stage===undefined?undefined:Number(stage)),retry:()=>retryPage(id),practice:mixedPage,exam:()=>examPageHtml(id),progress:progressPage,teachers,sources,groups:groupLanding,group:()=>groupPage(Number(id),stage===undefined?undefined:Number(stage)),solo:()=>soloPage(id)};
+  const pages={home:overview,era:()=>eraPage(Number(id)),case:()=>casePage(id,stage===undefined?undefined:Number(stage)),retry:()=>retryPage(id),practice:mixedPage,exam:()=>examPageHtml(id),progress:progressPage,teachers,"teacher-day":()=>teacherDay(Number(id),stage),"teacher-reference":teacherReference,sources,groups:groupLanding,group:()=>groupPage(Number(id),stage===undefined?undefined:Number(stage)),solo:()=>soloPage(id)};
   root.querySelectorAll("video[data-local-source]").forEach(player=>URL.revokeObjectURL(player.dataset.localSource));
   root.innerHTML=(pages[route||"home"]||missing)();
-  const navSection=({era:"home",case:"home",group:"groups",solo:"groups",retry:"progress",exam:"practice"})[route]||route||"home";
+  const navSection=({era:"home",case:"home",group:"groups",solo:"groups",retry:"progress",exam:"practice","teacher-day":"teachers","teacher-reference":"teachers"})[route]||route||"home";
   document.querySelectorAll(".navigation nav a").forEach(a=>{
     if(a.hash===`#${navSection}`)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
   });
@@ -683,6 +734,12 @@ root.addEventListener("input",event=>{
   persist();
 });
 root.addEventListener("submit",event=>{
+  if(event.target.id==="teacher-day-form"){
+    event.preventDefault();
+    const fields=new FormData(event.target);
+    go("teacher-day/"+Number(fields.get("case"))+"/"+(fields.get("period")==="90"?90:45));
+    return;
+  }
   if(event.target.id!=="writing-form")return;
   event.preventDefault();
   const c=find(event.target.dataset.id),r=record(c.id);

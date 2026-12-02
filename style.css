@@ -107,3 +107,53 @@
 .reset-progress .reset-confirm{background:#91232d;color:white}
 @media(max-width:550px){.signal-choices{grid-template-columns:1fr}.confidence-light{min-block-size:4.5rem}}
 @media print{.reset-progress,.table-signal{display:none}}
+
+.teacher-guide,.teacher-sheet{max-width:66rem;margin-inline:auto}
+.teacher-launch{padding-left:1.5rem}.teacher-launch li+li{margin-top:.65rem}
+.teacher-guide table,.teacher-sheet table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}
+.teacher-guide caption,.teacher-sheet caption{text-align:left;padding:.35rem 0;font-weight:800;font-size:1.15em}
+.teacher-guide :is(th,td),.teacher-sheet :is(th,td){padding:.55rem;text-align:left;vertical-align:top;border-bottom:1px solid #bdcad8}
+.teacher-guide thead,.teacher-sheet thead{background:#e6eef5;color:#1c3958}
+.teacher-schedule{margin:.8rem 0 1.15rem}
+.teacher-schedule td:first-child{width:6.5rem}
+.teacher-schedule tbody th{width:12rem}
+.teacher-schedule .teacher-ticket-row{background:#e3f2dc;color:#163c28;border-top:2px solid #57804e}
+.teacher-picker{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,.35fr) auto;gap:.35rem .7rem;align-items:end}
+.teacher-picker label{font-weight:730}
+.teacher-picker label[for=teacher-case]{grid-area:1/1}
+.teacher-picker label[for=teacher-period]{grid-area:1/2}
+.teacher-picker button{grid-column:3}
+.teacher-picker select{max-width:100%;min-height:44px;padding:.45rem .5rem;font:inherit;color:inherit;background:#fff;border:1px solid #7287a0;border-radius:.375rem}
+.teacher-sheet{padding:clamp(.8rem,3vw,2rem);background:#fffdf8;border:1px solid #becbd7;border-radius:.8rem}
+.teacher-sheet header h1{margin:.15rem 0;max-width:none}
+.teacher-sheet .eyebrow{color:#244967}
+.teacher-reference-scroll{overflow:auto}
+.teacher-reference-scroll td:last-child span{display:block;white-space:nowrap}
+.teacher-form-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.teacher-form-key ol{columns:2;column-gap:1.8rem;padding-left:1.6rem}
+.teacher-form-key li{break-inside:avoid;margin-bottom:.2rem}
+@media screen and (max-width:660px){
+  .teacher-picker{grid-template-columns:minmax(0,1fr)}
+  .teacher-picker select{width:100%;min-width:0}
+  .teacher-picker label[for],.teacher-picker button{grid-area:auto}
+  .teacher-schedule tbody th,.teacher-schedule td:first-child{width:auto}
+  .teacher-guide :is(td,th),.teacher-sheet :is(td,th){padding:.35rem}
+  .teacher-reference-scroll table{min-width:39rem}
+  .teacher-form-keys{grid-template-columns:1fr}
+}
+@page teacherDay{size:letter;margin:.45in}
+@page teacherMaster{size:letter landscape;margin:.45in}
+@media print{
+  .teacher-day{page:teacherDay}
+  .teacher-reference{page:teacherMaster}
+  .teacher-sheet{border:0;padding:0;border-radius:0;font-size:10pt;line-height:1.23}
+  .teacher-sheet h1{font-size:19pt}
+  .teacher-sheet h2{font-size:12pt;margin:.6em 0 .25em}
+  .teacher-sheet p{margin:.35em 0}
+  .teacher-sheet caption{font-size:11pt}
+  .teacher-sheet :is(th,td){padding:4pt 5pt}
+  .teacher-sheet tr{break-inside:avoid}
+  .teacher-print-actions{display:none!important}
+  .teacher-reference-scroll{overflow:visible}
+  .teacher-form-keys{break-inside:avoid}
+}
