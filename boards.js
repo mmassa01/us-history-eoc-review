@@ -78,7 +78,7 @@ window.HISTORY_BOARD_PROMPTS = {
     "Choose the clause that addresses the conduct you are claiming. An allegation that one firm tried to monopolize interstate shipments calls for the clause on monopolization."
   ],
   12: [
-    "A proposed railroad appears outside the reservation on a map but near an area used for hunting. Which question should inspectors investigate first, and what evidence would settle it?",
+    "Suppose a survey locates a proposed railroad outside the reservation but near an area used for hunting. Which question should inspectors investigate first, and what evidence would settle it?",
     "Check the location first. The treaty's railroad clause makes whether the route crosses the defined reservation a direct question.",
     "Check the effects on hunting first. A route outside the reservation could still affect access to hunting grounds the treaty recognizes.",
     "The railroad clause directly sets a reservation boundary for new construction. The hunting clause addresses a separate concern outside that boundary. A map helps establish location. Other evidence is needed to know what took place on the ground and how access changed.",

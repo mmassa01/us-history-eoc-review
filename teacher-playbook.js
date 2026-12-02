@@ -2,7 +2,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
   "launch": [
     [
       "0:00–0:30",
-      "Make groups of three or four. Number your seats. Seat 1 is the Evidence Hunter, seat 2 is the Skeptic, seat 3 is the Context Connector, and seat 4 is the Lead Scribe. With three students, seat 3 does both jobs."
+      "Make groups of three or four. Number your seats. " + window.HISTORY_GROUP_ROLES.map(([role],i)=>"Seat "+(i+1)+" is "+role+".").join(" ") + " With three students, seat 3 does both jobs."
     ],
     [
       "0:30–1:00",
@@ -10,7 +10,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
     ],
     [
       "1:00–1:30",
-      "During writing, choose red if you need help with evidence, yellow if you want a quick check, or green if you can defend your claim. Leave the signal visible while you work."
+      "During discussion or writing, choose red if you need help with evidence, yellow if you want a quick check, or green if you can defend your claim. Leave the signal visible while you work. Raise your hand for a visit."
     ],
     [
       "1:30–2:00",
@@ -32,7 +32,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
       [
         "8–20",
         "Source and debate",
-        "Listen for evidence on both sides. Answer checkpoint flags. Ask one student to cite a detail and another to explain its limit."
+        "Listen for evidence on both sides. Visit tables that raise a hand or show red. Ask one student to cite a detail and another to explain its limit."
       ],
       [
         "20–31",
@@ -64,7 +64,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
       [
         "10–28",
         "Source and debate",
-        "Answer checkpoint flags. Have the Skeptic defend the other reading, then use the case-specific prompt to test the evidence."
+        "Visit tables that raise a hand or show red. Have the Skeptic defend the other reading, then use the case-specific prompt to test the evidence."
       ],
       [
         "28–44",

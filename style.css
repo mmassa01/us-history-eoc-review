@@ -157,3 +157,18 @@
   .teacher-reference-scroll{overflow:visible}
   .teacher-form-keys{break-inside:avoid}
 }
+
+.group-session-controls{margin-block:.5rem 1rem}
+.ticket-map{margin:1rem 0;padding:.8rem;border:1px solid #667883;border-radius:.6rem;background:#ecf5f7;color:#183443;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center}
+.ticket-map figcaption{grid-column:1/-1;font-weight:700}
+.ticket-map ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ticket-map li{padding:.35rem .55rem;border:1px solid #92a2aa;border-radius:.3rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:white}
+.ticket-map>strong{max-width:7rem}
+@media print{.group-session-controls{display:none!important}textarea[data-group-field]{white-space:pre-wrap}}
+
+.group-print-copy{display:none}
+@media print{
+  body.printing-group-paragraph #content>:not(.group-print-copy){display:none!important}
+  .printing-group-paragraph .group-print-copy{display:block;color:#111;margin:.3in}
+  .printed-paragraph{white-space:pre-wrap;overflow-wrap:anywhere}
+}

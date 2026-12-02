@@ -85,3 +85,21 @@ window.HISTORY_GROUP_TICKETS = {
     ]
   }
 };
+
+window.HISTORY_YORKTOWN_PREVIOUS_TICKET=window.HISTORY_GROUP_TICKETS[4];
+window.HISTORY_GROUP_TICKETS[4]={
+  ...window.HISTORY_YORKTOWN_PREVIOUS_TICKET,
+  routes:[["North road","Controlled by the attacking army"],["South road","Controlled by the attacking army"],["Inlet","Open to ships before the blockade"]],
+  choices:[
+    "It would restrict the remaining supply route while the army kept pressure on the town.",
+    "It would replace the need for troops on the roads, so the army could pull back from those routes.",
+    "It would limit evacuation through the inlet while leaving the defenders able to receive supplies by sea.",
+    "It would cut supplies arriving by sea, but the defenders could switch to the roads already controlled by the army."
+  ]
+};
+window.HISTORY_GROUP_TICKETS[4].hints=[
+  "",
+  "A blockade controls the water route. Troops are still needed to hold the roads.",
+  "Ships using the inlet to evacuate or resupply the troops would face the blockade.",
+  "The map shows that the roads are already controlled by the attacking army."
+];
