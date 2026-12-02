@@ -9,54 +9,94 @@
   });
 
   Object.assign(extras.exit, {
-    1: question("A Caribbean planter asks to send sugar straight to a foreign European port. The customs officer says the ship meets crew requirements, but the port is outside the empire's approved trade network. What best explains the refusal?", [
-      "The law prevented planters from hiring sailors born in Britain.",
-      "The law regulated where certain colonial products could be sold and shipped.",
-      "The customs officer could not inspect a ship carrying sugar.",
-      "The island's climate made sugar shipments illegal during harvest."
-    ], 1, "An eligible ship still must obey the trade restrictions on destinations. The policy directs business through the empire's approved trade network."),
-    2: question("Two sources describe the forced Atlantic crossing. An arrival ledger records the number of people who survived a voyage. A survivor describes the crowded hold and how the crew imposed discipline. Which conclusion requires the survivor's account?", [
-      "How many people were listed as arriving on the voyage.",
-      "Which ship was identified in the arrival record.",
-      "How the conditions and crew's actions felt to someone forced to endure them.",
-      "Whether the surviving arrival record shows the same date as another ledger."
-    ], 2, "A ledger records administrative facts about the cargo or arrival. The narrative supplies a perspective on the experience of the people recorded in it."),
-    3: question("A 1760s petition asks the king to remove a tax because colonists have the rights of British subjects. A 1776 pamphlet argues that Americans should elect their own government and make agreements with other countries. How did the goal change?", [
-      "The goal shifted from securing rights within the empire to forming an independent government.",
-      "The goal shifted from local protests to asking for another tax.",
-      "The goal shifted from seeking foreign ties to refusing all dealings abroad.",
-      "The goal shifted from independence to loyal acceptance of Parliament's authority."
-    ], 0, "The first text appeals to an existing authority. The second calls for Americans to exercise political authority as a separate country."),
-    4: question("At Pensacola in 1781, Spanish troops approach British forts over land while Spanish ships enter the bay. Which conclusion best explains how the joint approach made the British position harder to defend?", [
-      "The army's advance made the location of the ships irrelevant.",
-      "The fleet gave defenders easier access to the harbor.",
-      "The presence of ships meant the troops no longer had to approach the defenses.",
-      "Pressure on land and in the harbor reduced the defenders' options for supplies, relief, or escape."
-    ], 3, "Both approaches mattered because reaching a coastal position by water could sustain it even when the land approach was under attack."),
-    5: question("A national treasury needs a dependable way to repay loans. In Plan X, it asks state legislatures to collect a fixed amount. In Plan Y, Congress enacts and administers the tax. Which inference follows from the difference?", [
-      "Plan X gives Congress more control over who pays the tax.",
-      "Plan Y reduces Congress's dependence on separate state taxing decisions.",
-      "Both plans prohibit the national treasury from paying debts.",
-      "Both plans let individual states repeal federal taxes."
-    ], 1, "Plan Y puts the power to levy and collect revenue with Congress, addressing the dependence on state legislatures in Plan X."),
-    6: question("An American diplomat in the 1820s compares two reports. One describes Spain governing Cuba, which it already controls. The other describes a European alliance preparing to restore Spanish rule over an independent republic in the Americas. Under Monroe's policy, which report would prompt a warning?", [
-      "Only the second report, because it involves new European intervention against an independent government.",
-      "Only the first report, because every existing colony must immediately be turned over to the United States.",
-      "Both reports, because Monroe demanded the immediate end of every remaining European colony.",
-      "Neither report, because Monroe's message expressed no concern with events outside Europe."
-    ], 0, "Monroe distinguished existing European colonies from new colonization or interference with independent countries in the Americas."),
-    7: question("Suppose a historian compares an official's statement claiming a treaty had unanimous tribal support with contemporary council records showing a majority rejected it and the signatories lacked a negotiating vote. Which inference is best supported?", [
-      "A federal official's statement gives the signatories authority to represent the whole nation.",
-      "Council opposition proves the nation had no institutions for collective decision-making.",
-      "Signatures alone do not establish consent if the signatories lacked authority to speak for the nation.",
-      "Any dispute over consent proves none of the signatures were authentic."
-    ], 2, "The key question is authority to represent a sovereign community. A genuine signature can still lack the backing of that community."),
-    8: question("In 1855, rival groups arrive at a Kansas polling place. Each side wants the territorial legislature to adopt its position on slavery. Which earlier change explains why control of this election mattered?", [
-      "Congress had decided that the old federal restriction would continue with no possibility of a local decision.",
-      "The Oregon agreement let British voters determine whether slavery was legal.",
-      "The Mexican Cession required federal territories to admit only free states.",
-      "Congress had removed a territorial restriction and put the slavery decision in the hands of settlers."
-    ], 3, "Popular sovereignty placed the outcome in the territory, creating an incentive for rival groups to try to control local institutions.")
+    1: question("Imagine a late-1600s customs ledger showing two sugar shipments on qualifying ships with qualifying crews. An England-bound shipment was cleared. A shipment bound directly for a foreign buyer was seized. Which inference best fits this contrast?", [
+      "The empire regulated who could operate a ship, and the crew difference explains the seizure.",
+      "The empire restricted sugar shipments to approved destinations, even when both the ship and its crew qualified.",
+      "The empire used duties on colonial printed materials to help pay for a war.",
+      "The empire regulated how much sugar a single shipment could carry."
+    ], 1, "Both crews qualified, while the destinations differed. Rules on destinations directed enumerated goods through the imperial trade network.", [
+      "The crews satisfy the same rule. Look for the condition that differs.",
+      "",
+      "The Stamp Act taxed printed materials much later. These entries concern sugar shipments.",
+      "The ledger compares destinations and gives no evidence of a cargo-size limit."
+    ]),
+    2: question("An archive holds a surgeon’s ship log listing dates, illnesses and deaths, and a formerly enslaved passenger’s later account of confinement and threats from the crew. Which research claim needs the passenger’s account most directly?", [
+      "Illness and death were recorded at different points during the voyage.",
+      "Frederick Douglass described restrictions on learning to read while enslaved.",
+      "People held aboard understood the crew’s actions as intimidation and punishment.",
+      "A crew member recorded the timing and symptoms of an outbreak at sea."
+    ], 2, "The passenger’s testimony can explain how an enslaved person understood events. The log supplies the crew’s recorded observations and cannot establish that perspective on its own.", [
+      "The surgeon’s log already offers those records.",
+      "Douglass’s account concerns a different person and setting. Focus on the passenger aboard this voyage.",
+      "",
+      "This question about the crew’s records can be investigated with the log."
+    ]),
+    3: question("Compare two proposed resolutions. Resolution 1 asks a distant legislature to repeal a duty while affirming loyalty to the Crown. Resolution 2 calls for an assembly chosen by local voters to make laws and negotiate with other nations. What changed?", [
+      "The authors moved from appealing to imperial authorities to claiming independent political authority.",
+      "The authors moved from opposing a duty to establishing a coordinated boycott of imported goods.",
+      "The authors moved from debating independence to giving Congress the power to levy federal taxes.",
+      "The authors replaced a request for one tax repeal with a request for relief from several taxes."
+    ], 0, "The first resolution assumes imperial authority. The second places decisions about domestic laws and foreign relations in a government chosen locally.", [
+      "",
+      "Colonists did organize boycotts, but the second resolution describes a government exercising authority.",
+      "The later Constitution gave Congress taxing power. These resolutions address the earlier question of who governs.",
+      "The second resolution addresses who makes laws rather than which taxes should be repealed."
+    ]),
+    4: question("In a map exercise based on the 1781 siege of Pensacola, Spanish troops approach British fortifications and Spanish ships threaten British boats trying to move through the bay. Which explanation combines the two clues?", [
+      "The Louisiana Purchase later gave the United States control of New Orleans, near the mouth of the Mississippi.",
+      "Spanish ships improved access to the harbor for British supply vessels.",
+      "The Spanish fleet achieved its purpose once it entered the bay, so the attack on land added little.",
+      "Pressure at the forts and risk in the bay made British resupply and escape harder."
+    ], 3, "The army put pressure on the defenses. The ships made a water route for supplies or withdrawal harder to use. The effects reinforce each other.", [
+      "The Louisiana Purchase later gave the United States control of New Orleans. It does not explain British options at Pensacola.",
+      "The scenario describes Spanish ships threatening British boats, not supplying them.",
+      "The movement against the forts explains why pressure on a water route mattered.",
+      ""
+    ]),
+    5: question("A former soldier holds a national government bond. In System A, payments depend on separate state legislatures meeting national revenue requests. In System B, Congress can levy a federal tax to pay public debts. Why might the same bond seem less risky under System B?", [
+      "Protective tariffs can give domestic manufacturers an advantage over foreign competitors.",
+      "Congress can collect money to pay debts even if individual state legislatures resist.",
+      "The federal government can guarantee that bondholders in every state will earn an identical return.",
+      "Congress can rely on separate state decisions, which spread responsibility across more legislatures."
+    ], 1, "An independent way to raise revenue reduces uncertainty about whether Congress can pay. The change concerns authority to collect money rather than a guarantee of any particular return.", [
+      "Protective tariffs served a goal of the later American System. Here the bondholder is assessing whether the government can raise revenue.",
+      "",
+      "The new authority enables taxation and does not promise identical bond returns.",
+      "Waiting on states describes System A."
+    ]),
+    6: question("In the 1820s an American diplomat reviews a report that Spain still governs Cuba and a separate report that European governments may send forces to restore European rule over a newly independent American republic. Which recommendation would fit Monroe’s policy at the time?", [
+      "Warn against intervention in the independent republic and recognize Cuba’s existing colonial status.",
+      "Demand that Spain withdraw from Cuba before responding to the threat against the independent republic.",
+      "Assert a U.S. right to police neighboring countries to keep European powers out.",
+      "Avoid addressing either report because foreign conflicts are beyond the policy’s scope."
+    ], 0, "The policy opposed new European intervention in independent countries in the Americas. It expressly distinguished existing European colonies.", [
+      "",
+      "The policy distinguishes existing European colonies from intervention against independent governments.",
+      "The Roosevelt Corollary asserted such a policing role much later.",
+      "One report concerns plans for new intervention in the Americas, which is the issue Monroe addressed."
+    ]),
+    7: question("A newspaper says a land agreement represents the decision of a Native nation. A historian finds council records rejecting the agreement and instructions that neither signer had authority to negotiate it. What can the historian establish from the two accounts?", [
+      "A federal policy can divide reservation lands into individual allotments.",
+      "The council’s opposition shows the signatures must have been forged.",
+      "The signers’ actions alone cannot establish that the nation had authorized the agreement.",
+      "The public newspaper report shows that the council later approved the agreement."
+    ], 2, "Evidence of authority to represent the nation is separate from evidence that people signed a document. The council records undercut the public claim of consent.", [
+      "The later Dawes Act addressed allotment. This comparison is about authority to bind the nation.",
+      "A signature can be genuine even if made without authorization.",
+      "",
+      "A report asserting consent is not evidence of a later council vote."
+    ]),
+    8: question("In 1855, two groups organize migration to the same territory. Both devote resources to electing lawmakers there, even though the federal boundary has not changed. What policy made the territorial election so consequential to both groups?", [
+      "The Compromise of 1850 strengthened federal procedures for the return of people who had escaped slavery.",
+      "A federal restriction permanently prevented lawmakers there from permitting slavery.",
+      "The Emancipation Proclamation applied to designated areas of the Confederacy during the Civil War.",
+      "Congress put the decision about territorial slavery in local hands and removed an earlier restriction."
+    ], 3, "Popular sovereignty made control of the territorial government important to both sides. The Kansas-Nebraska Act removed the earlier federal restriction in the affected area.", [
+      "The Fugitive Slave Act concerned recapture. It did not make this territorial election decide slavery's status.",
+      "A permanent federal ban would make the proposed local vote unable to remove it.",
+      "Lincoln’s wartime order concerned liberation in areas in rebellion. It did not govern this territorial election.",
+      ""
+    ])
   });
 
   Object.assign(extras.retry, {

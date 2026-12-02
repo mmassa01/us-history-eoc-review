@@ -9,13 +9,83 @@
   const multi = (id, skill, stem, choices, answer, why) => ({ id: 'modern-' + id, skill, stem, type: 'multi', points: 2, choices, answer, why });
 
   Object.assign(extras.exit, {
-    17: question('In a 1937 record, a reporter says a family left Texas after successive crop failures and found seasonal field work in California. What inference does the record support?', ['California employers forced the family off its land.', 'Repeated crop failures helped push this family to seek work in another state.', 'The family attributed its move to the October 1929 crash.', 'The family had a guaranteed permanent job before moving.'], 1, 'The record links failed harvests to leaving Texas and describes temporary work at the destination.'),
-    18: question('A federal law requires companies offering shares for public sale to disclose key financial information to investors. What New Deal objective does this most clearly show?', ['Direct relief through wages for unemployed people.', 'Recovery through emergency food distribution.', 'Reform that changes how markets operate to address future risks.', 'Relief through old-age cash payments to every citizen.'], 2, 'Long-term disclosure rules change market operations and address risk to future investors.'),
-    19: question('In 1942 a posted military order requires all people of Japanese ancestry in a West Coast district to report before leaving the area. Which conclusion does this source support?', ['The military used federal wartime authority to direct forced removal of civilians.', 'The order was an invitation to apply for defense work.', 'Access to rationed goods depended on a family’s chosen district.', 'Congress issued a separate criminal conviction for every affected resident.'], 0, 'The order targeted civilians by ancestry and imposed a reporting and departure requirement under wartime authority.'),
-    20: question('In 1963 Alabama Governor George Wallace blocked the entrance of two Black students to the University of Alabama despite a federal court order. President Kennedy federalized the Alabama National Guard, and the students enrolled. Which statement explains the sequence?', ['The Guard ruled that the students had a legal right to enroll.', 'The governor’s order canceled the federal ruling.', 'Congress amended the Constitution at the campus entrance.', 'The court established the legal requirement and executive action helped enforce it.'], 3, 'The federal court ordered admission, and federal executive action helped implement that ruling when the governor resisted.'),
-    21: question('In 1957 Congress approved a policy letting President Eisenhower use U.S. armed forces to assist a Middle Eastern nation requesting help against armed aggression from a country controlled by international communism. What effect did the policy have?', ['It required a declaration of war before any assistance.', 'It gave the president discretion to commit U.S. forces under the stated conditions.', 'It transferred the power to deploy the military to foreign governments.', 'It forbade any U.S. response outside Europe.'], 1, 'Congress offered prior authority in qualifying situations, leaving the president to determine how to respond.'),
-    22: question('A 1973 diplomatic record describes officials agreeing on broad rules for opening a U.S. office in Beijing while the two governments still lacked formal diplomatic relations. What can a historian infer?', ['Both countries had already signed every final agreement.', 'Enduring disagreements made further meetings impossible.', 'An agreement on practical first steps could advance a relationship before formal ties were established.', 'The office ended the Cold War.'], 2, 'The office was an intermediate step toward an expanded relationship.'),
-    23: question('An official tally confirms Barack Obama won the presidency in 2008. A contemporary museum record identifies him as the first African American elected to the office. What conclusion does the second source help establish?', ['The outcome represented a milestone in who had gained access to the country’s highest elected office.', 'The winner was determined by congressional appointment.', 'Every racial barrier in American life ended that year.', 'The Electoral College first met in 2008.'], 0, 'The identity of the winner establishes the historic first. The count alone records how the candidates finished.')
+    17: question("A 1937 county record lists three years of failed crops and farm foreclosures. A California grower’s records list seasonal workers from the same county soon afterward. Which conclusion best connects the records?", [
+      "Black Southerners moved to northern industrial cities for wartime jobs during the Great Migration.",
+      "Farm losses encouraged departure and seasonal work could draw workers west.",
+      "Foreclosures establish that every worker from the county lost a farm.",
+      "The California records identify higher wages as the only reason the workers left."
+    ], 1, "The county records show pressure to leave and the employment records show a potential destination. Neither source establishes the exact motives of every worker.", [
+      "This valid example of migration has a different geography and economic context.",
+      "",
+      "The records do not match every worker to a particular foreclosure.",
+      "The hiring records show employment. They do not establish that pay was each worker’s motive."
+    ]),
+    18: question("A federal law requires companies offering shares to the public to disclose their finances. The law sets a continuing rule for future sales after the market crisis. Which comparison best explains its New Deal purpose?", [
+      "It supplies immediate relief by paying unemployed people for temporary projects.",
+      "It stimulates immediate recovery by creating demand for manufacturers’ products through direct government purchases.",
+      "It creates a lasting disclosure rule intended to reduce investor risk.",
+      "It enforces the Sherman Antitrust Act’s restrictions on agreements that restrain trade."
+    ], 2, "Ongoing disclosure changes the rules for future share sales. That is a long-term reform rather than emergency jobs or immediate stimulus.", [
+      "Those examples describe job relief. Look at what the law requires sellers to do.",
+      "The law adds an ongoing disclosure rule. It does not describe government purchasing.",
+      "",
+      "The Sherman Act addressed restraint of trade. This provision concerns information available to investors."
+    ]),
+    19: question("A 1942 military bulletin orders residents of Japanese ancestry in a defined coastal district to report for removal, limits what they may bring, and gives a reporting deadline. Which inference follows directly from the bulletin?", [
+      "Military officials used federal wartime authority to compel civilians to leave a designated area.",
+      "During World War I the Espionage Act restricted certain forms of interference with the war effort.",
+      "American military authorities required everyone in the district, regardless of ancestry, to relocate.",
+      "The listed deadline establishes when every family was able to return home."
+    ], 0, "The requirement targets residents by ancestry and orders compulsory reporting for removal. The notice describes forced departure and does not describe return.", [
+      "",
+      "That valid example of wartime power is about a different conflict and a different policy.",
+      "The notice specifies whom the military orders to report.",
+      "A reporting deadline concerns departure rather than the later conditions for returning."
+    ]),
+    20: question("A federal court orders the University of Alabama to admit two Black students in 1963. The governor blocks the entrance until the president federalizes the Alabama National Guard. Which explanation best accounts for the students’ enrollment?", [
+      "The Civil Rights Act of 1964 later banned racial segregation in many public accommodations.",
+      "The governor’s earlier state action reversed the federal court’s order.",
+      "The Guard issued the legal decision and the court put it into effect.",
+      "The president enforced the admission requirement established by the federal court."
+    ], 3, "The court ordered admission. The president’s response enforced that requirement once the governor tried to block it.", [
+      "That law was enacted later and addresses a different mechanism for civil rights enforcement.",
+      "The block shows resistance without establishing that the legal order changed.",
+      "Compare which institution delivered the order with which institution implemented it.",
+      ""
+    ]),
+    21: question("A congressional resolution in 1957 says the president may commit U.S. forces if a Middle Eastern government requests help against armed aggression from a country controlled by international communism. No troop deployment is mentioned. Which inference best fits the document?", [
+      "The Truman Doctrine offered American aid to Greece and Turkey in response to political and military pressures.",
+      "Congress authorized the president to decide whether to use force if the resolution’s conditions were met.",
+      "The resolution establishes which American units were immediately sent into the region.",
+      "A request from a government automatically requires the president to send armed forces."
+    ], 1, "Permission changes what the president may do under the stated conditions. It does not itself record, require, or identify a military deployment.", [
+      "The Truman Doctrine is a related policy. This question asks what this particular resolution authorized.",
+      "",
+      "The text grants authority. Look for another source to tell when and where troops actually deployed.",
+      "May is permission. It does not make deployment mandatory."
+    ]),
+    22: question("A 1973 diplomatic record describes agreement on opening U.S. and Chinese liaison offices, while both governments still lacked formal diplomatic relations. Which inference is supported by the record?", [
+      "The United States and Egypt signed a formal mutual defense treaty at Camp David.",
+      "The offices show that all major diplomatic disagreements had been settled in 1973.",
+      "The governments took a practical step toward a closer relationship before establishing formal diplomatic ties.",
+      "Marshall Plan aid supported postwar recovery and encouraged European economic cooperation."
+    ], 2, "Liaison offices let governments communicate and manage practical matters. Their establishment predates full formal diplomatic ties.", [
+      "Camp David was a different negotiation. Focus on what the two governments actually agreed to here.",
+      "An agreed practical step does not establish agreement on all outstanding disputes.",
+      "",
+      "Postwar recovery aid is a different form of international engagement in a different place."
+    ]),
+    23: question("A 2008 government report lists the electoral votes for Barack Obama. A museum label published afterward says he was the first African American elected U.S. president. What claim requires the historical context supplied by the museum label?", [
+      "The result broke a racial barrier in presidential elections.",
+      "The number of electoral votes determined which candidate won.",
+      "The Voting Rights Act of 1965 addressed racial barriers to voting.",
+      "Obama won the presidency through an election rather than a congressional appointment."
+    ], 0, "The tally shows the result and identifies the winner. The museum label establishes what was historically new about that result.", [
+      "",
+      "The official tally already supplies evidence about the result of the vote.",
+      "That law is earlier and addresses voting access. Identify what the museum label establishes about the office.",
+      "The tally itself shows the result came from an election."
+    ])
   });
 
   Object.assign(extras.retry, {
