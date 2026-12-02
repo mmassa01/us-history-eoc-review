@@ -117,11 +117,12 @@ function casePage(id,request){
   return head(`Investigation · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#era/${index}">${eras[index][0]}</a>`)+section(`${rail}<div class="layout"><div>${[briefing,investigate,writing,exitCheck][stage](c,r)}</div><aside>${panel(`<h3>Investigation question</h3><p>${e(c.question)}</p><p class="muted">Keep this question in mind as you read and write.</p>`)}${panel(`<h3>Source and standards</h3><p>${external(c.source.url,c.source.title)}</p><details><summary>What this standard covers</summary><ul>${c.elements.map(([letter,copy])=>`<li><b>SSUSH${c.id}${e(letter)}</b> ${e(copy)}</li>`).join("")}</ul></details>`)}</aside></div>`);
 }
 function caseBrief(c){
-  const brief=window.HISTORY_CASE_BRIEFS?.[c.id];
-  if(!brief)return "";
-  return `<section class="context-brief" aria-label="Case file brief"><h3>Case file brief</h3><p><b>This investigation.</b> ${e(brief.focus)}</p>
-    <details open><summary>Zoom out · Review other ideas tested in SSUSH${c.id}</summary><ul>${brief.connections.map(point=>`<li><b>${e(point.label)}.</b> ${e(point.text)}</li>`).join("")}</ul>
-    <p>Forms A and B can ask about these wider topics. Your independent case check uses the skill you practiced with this source.</p></details></section>`;
+  const brief=window.HISTORY_CASE_BRIEFS[c.id];
+  return `<details class="context-brief"><summary>Context Connector: Open Case File Brief</summary>
+    <p><b>This investigation.</b> ${e(brief.focus)}</p>
+    <ul>${brief.connections.map(point=>`<li><b>${e(point.label)}.</b> ${e(point.text)}</li>`).join("")}</ul>
+    <p><b>Form A study topic.</b> ${e(brief.practiceTargets[0])}<br><b>Form B study topic.</b> ${e(brief.practiceTargets[1])}</p>
+    <p>The independent case check uses the source skill you practice in this investigation.</p></details>`;
 }
 function briefing(c,r){
   const asset=media[c.id];
@@ -260,20 +261,29 @@ function progressPage(){
   const group=groupNext();
   const nextLink=retry.length?link(`retry/${retry[0]}`,"Revisit a missed standard"):next?link(routeCase(next.id),record(next.id).stage?"Resume an investigation":"Start the next investigation"):link("practice","Take an independent form");
   const guidance=`<section class="progress-guide" aria-labelledby="progress-next"><div><h2 id="progress-next">What to do next</h2><p>Work is saved in this browser. You can print this page to share your progress.</p></div><div class="actions">${nextLink}${group?link(`group/${group.id}`,"Resume group session","alt"):""}<button class="btn alt" data-act="print">Print progress</button></div></section>`;
-  return head("Student tracker","My progress","Your saved work, first scores and follow-up practice.")+section(guidance+`<div class="layout"><div>${panel(`<h2>Investigations</h2>${progress(completed(),cases.length,`${completed()} of ${cases.length} independent checks completed`)}<ul class="rows">${cases.map(c=>{const r=record(c.id);return `<li class="row"><div><a href="#${routeCase(c.id)}">${e(c.title)}</a><br><span class="muted">SSUSH${c.id} · ${r.first?(r.first.correct?"Correct on first check":"Missed on first check"):r.stage?stageLabels[r.stage]:"Ready to start"}</span>${saved.retry[c.id]?.mastered?` · <span class="tag">Follow-up correct</span>`:""}</div>${missed.has(c.id)?link(`retry/${c.id}`,"Revisit this skill","alt"):""}${missedContext.has(c.id)?link(routeCase(c.id,0),"Review case context","alt"):""}</li>`;}).join("")}</ul>`)}</div><aside>${panel(`<h3>Group and solo tickets</h3><p>${Object.values(saved.groups||{}).filter(s=>s.complete).length} group sessions completed in this browser.</p><p>${Object.values(saved.tickets||{}).filter(s=>s.first).length} private exit tickets submitted in this browser.</p>${link("groups","Group sessions","alt")}`)}${panel(`<h3>Practice scores</h3>${Object.entries(forms).map(([id,f])=>`<p><a href="#exam/${id}">${e(f.title)}</a><br>${saved.forms[id]?.result?`${saved.forms[id].result.points} of ${f.items.reduce((n,q)=>n+q.points,0)} points`:saved.forms[id]?"In progress":"Ready to start"}</p>`).join("")}`)}</aside></div>`);
+  const reset=`<section class="reset-progress">
+    <h2>Shared device</h2><p>For a new class, clear this review’s saved work on this device.</p>
+    <button type="button" id="reset-progress" class="btn alt" data-reset-progress="open">Reset Progress</button>
+    <p id="reset-progress-status" role="status">${e(resetStatus)}</p>
+    <dialog id="reset-progress-dialog" aria-labelledby="reset-progress-title" aria-describedby="reset-progress-description">
+      <h2 id="reset-progress-title">Reset all progress?</h2>
+      <p id="reset-progress-description">This clears saved investigations, drafts, practice scores, confidence signals, and group and private tickets for this review in this browser.</p>
+      <div class="actions"><button type="button" class="btn alt" data-reset-progress="cancel" autofocus>Cancel</button><button type="button" class="btn reset-confirm" data-reset-progress="confirm">Clear this review’s progress</button></div>
+    </dialog></section>`;
+  return head("Student tracker","My progress","Your saved work, first scores and follow-up practice.")+section(guidance+reset+`<div class="layout"><div>${panel(`<h2>Investigations</h2>${progress(completed(),cases.length,`${completed()} of ${cases.length} independent checks completed`)}<ul class="rows">${cases.map(c=>{const r=record(c.id);return `<li class="row"><div><a href="#${routeCase(c.id)}">${e(c.title)}</a><br><span class="muted">SSUSH${c.id} · ${r.first?(r.first.correct?"Correct on first check":"Missed on first check"):r.stage?stageLabels[r.stage]:"Ready to start"}</span>${saved.retry[c.id]?.mastered?` · <span class="tag">Follow-up correct</span>`:""}</div>${missed.has(c.id)?link(`retry/${c.id}`,"Revisit this skill","alt"):""}${missedContext.has(c.id)?link(routeCase(c.id,0),"Review case context","alt"):""}</li>`;}).join("")}</ul>`)}</div><aside>${panel(`<h3>Group and solo tickets</h3><p>${Object.values(saved.groups||{}).filter(s=>s.complete).length} group sessions completed in this browser.</p><p>${Object.values(saved.tickets||{}).filter(s=>s.first).length} private exit tickets submitted in this browser.</p>${link("groups","Group sessions","alt")}`)}${panel(`<h3>Practice scores</h3>${Object.entries(forms).map(([id,f])=>`<p><a href="#exam/${id}">${e(f.title)}</a><br>${saved.forms[id]?.result?`${saved.forms[id].result.points} of ${f.items.reduce((n,q)=>n+q.points,0)} points`:saved.forms[id]?"In progress":"Ready to start"}</p>`).join("")}`)}</aside></div>`);
 }
 function teachers(){
   return head("Assignment guide","Teach with The Evidence Files","Assign an era, a specific investigation, or the full review.")+section(`<div class="layout"><div>${panel(`<h2>Five-day group review plan</h2><p>Open one session on a shared device per table. Start each step with the table directions. Use the case videos and narration where provided, circulate with the teacher questions, then collect the individual exit ticket.</p><p><a href="#groups">Open all group sessions</a></p><ol>${eras.map(([title,full,from,to,weight],i)=>`<li><a href="#group/${groupAnchors[i]}">${title} group session</a> · ${weight}% of exam points. Assign this investigation and target the other ${full.toLowerCase()} standards from the diagnostic. <span class="muted">SSUSH${from}–${to}.</span></li>`).join("")}</ol><p>Allow about 25 to 35 minutes per day. Ask tables to signal red for help, yellow for a quick check, and green when they can defend their claim. Visit red tables first. Assign the independent forms in separate sessions. Have students return to a missed standard before taking the second form.</p><div class="actions">${link("exam/diagnostic","Open diagnostic","alt")}<button class="btn alt" data-act="print">Print this guide</button></div>`)}${groupTeacherKey()}${teacherBriefs()}${panel(`<h2>Writing rubric</h2><ol><li><b>Claim.</b> Answers the investigation question and names the relevant historical relationship.</li><li><b>Evidence.</b> Cites a specific, accurate source line that supports the claim.</li><li><b>Reasoning.</b> Explains how the evidence supports the claim and stays within what the source can establish.</li></ol><p>The local writing check validates the selected line and scans the paragraph for a source reference and reasoning cues. Review the strength of the argument using this rubric. Ask students to share their paragraph and print their progress when you need a record.</p>`)}${panel(`<h2>Standards and assignment links</h2><p>The lettered elements below have review notes. Each investigation teaches and assesses a selected reasoning target within its standard.</p>${cases.map(c=>`<details><summary>SSUSH${c.id} · ${e(c.title)}</summary><p>${link(routeCase(c.id,0),"Open investigation","alt")}</p><ul>${c.elements.map(([letter,copy])=>`<li><b>SSUSH${c.id}${e(letter)}</b> ${e(copy)}</li>`).join("")}</ul></details>`).join("")}`)}</div><aside>${panel(`<h3>Official materials</h3>${officialLinks()}`)}</aside></div>`);
 }
 function officialLinks(){return `<ul><li>${external(official.blueprint,"GaDOE assessment blueprint")}</li><li>${external(official.standards,"Georgia U.S. History standards")}</li><li>${external(official.guide,"GaDOE study guide and sample questions")}</li><li>${external(official.testing,"Georgia online testing practice")}</li></ul>`;}
 function groupTeacherKey(){
-  return panel(`<h2>Group checkpoints and exit-ticket key</h2><p>Use the question at each table to hear students connect the source to the claim. Collect the private exit tickets before opening the answer key with students.</p>${groupAnchors.map(id=>{const c=find(id),q=groupTicket(id);return `<details><summary>${e(c.title)} · SSUSH${id}</summary><p><b>Ask the table.</b> ${e(teacherQuestions[id])}</p><p><b>A defensible claim.</b> ${e(c.writing.claim)}</p><p><b>Text evidence.</b> Line ${c.writing.evidence[0]+1}. ${e(c.source.lines[c.writing.evidence[0]])}</p><p><b>Private exit ticket.</b> ${"ABCD"[q.answer]}. ${e(q.why)}</p></details>`;}).join("")}`);
+  return panel(`<h2>Group checkpoints and exit-ticket key</h2><p>Use the question at each table to hear students connect the source to the claim. Collect the private exit tickets before opening the answer key with students.</p>${groupAnchors.map(id=>{const c=find(id),q=groupTicket(id);return `<details><summary>${e(c.title)} · SSUSH${id}</summary><p><b>Ask the table.</b> ${e(checkpointPrompt(c))}</p><p><b>A defensible claim.</b> ${e(c.writing.claim)}</p><p><b>Text evidence.</b> Line ${c.writing.evidence[0]+1}. ${e(c.source.lines[c.writing.evidence[0]])}</p><p><b>Private exit ticket.</b> ${"ABCD"[q.answer]}. ${e(q.why)}</p></details>`;}).join("")}`);
 }
 function teacherBriefs(){
-  return panel(`<h2>Table talk context</h2><p>Use the prompts after students give their own evidence. Give the context briefly, then hand the discussion back to the table.</p>${cases.map(c=>{
+  return panel(`<h2>Teacher Drop-In Guide</h2><p>All 23 prompts are arranged in standards order. Ask the checkpoint question after students give their evidence, then add the context if it helps.</p>${cases.map(c=>{
     const brief=window.HISTORY_CASE_BRIEFS?.[c.id];
     if(!brief)return "";
-    return `<details><summary>SSUSH${c.id} · ${e(c.title)}</summary><p>${e(brief.teacherCue)}</p><p><b>Broader practice targets.</b> ${e(brief.practiceTargets?.join(" · ")||brief.connections.map(point=>point.label).join(" · "))}</p></details>`;
+    return `<details><summary>SSUSH${c.id} · ${e(c.title)}</summary><p><b>Checkpoint prompt.</b> ${e(checkpointPrompt(c))}</p><p><b>Teacher drop-in context.</b> ${e(brief.teacherCue)}</p><p><b>Form A study topic.</b> ${e(brief.practiceTargets[0])}<br><b>Form B study topic.</b> ${e(brief.practiceTargets[1])}</p></details>`;
   }).join("")}`);
 }
 function sources(){
@@ -301,11 +311,11 @@ function tableRoles(state,stage,id){
     ${stage===0?`<div class="actions" role="group" aria-label="Group size">${[3,4].map(size=>`<button type="button" class="btn alt compact" id="size-${size}" data-group="size" data-id="${id}" data-size="${size}" aria-pressed="${size===(small?3:4)}">${size} students</button>`).join("")}</div>`:""}
     <ol>${assignments.map(([role,duty],i)=>`<li><b>Seat ${(i+seatOffset)%assignments.length+1} · ${e(role)}</b><br>${e(duty)}</li>`).join("")}</ol></aside>`;
 }
-function tableConfidence(id,state,editable){
+function tableConfidence(id,state){
   return `<section class="table-signal" aria-label="Table confidence"><h3>Signal your confidence</h3>
     <p>Leave this card visible for the teacher while you work.</p>
-    ${editable?`<div class="signal-choices" role="group" aria-label="Choose a confidence signal">${Object.entries(confidenceLabels).map(([color,label])=>`<button type="button" id="signal-${color}" data-group="confidence" data-id="${id}" data-color="${color}" aria-pressed="${state.confidence===color}">${e(label)}</button>`).join("")}</div>`:""}
-    <p class="confidence-light" data-color="${e(state.confidence||"")}">${e(confidenceLabels[state.confidence]||"No signal selected yet")}</p></section>`;
+    <p class="confidence-light" role="status" data-color="${e(state.confidence||"")}"><strong>${state.confidence?e(state.confidence.toUpperCase()):"Choose a signal"}</strong>${state.confidence?`<span>${e(confidenceLabels[state.confidence].split(" · ")[1])}</span>`:""}</p>
+    <div class="signal-choices" role="group" aria-label="Choose a confidence signal">${Object.entries(confidenceLabels).map(([color,label])=>`<button type="button" id="signal-${color}" data-group="confidence" data-id="${id}" data-color="${color}" aria-pressed="${state.confidence===color}">${e(label)}</button>`).join("")}</div></section>`;
 }
 function readyForCheckpoint(state){
   return Number.isInteger(state.debate)&&Number.isInteger(state.citation)&&!!state.discussion?.trim()&&!!state.counterpoint?.trim();
@@ -313,20 +323,15 @@ function readyForCheckpoint(state){
 function groupCheckpoint(c,state,question){
   const context=window.HISTORY_CASE_BRIEFS?.[c.id]?.teacherCue;
   return `<section class="table-stop" aria-label="Teacher checkpoint"><h3>Checkpoint · Flag your teacher</h3>
-    <p><b>Teacher drop-in prompt.</b> ${e(question)}</p>
+    <p><b>When your teacher stops by, be ready to discuss:</b> ${e(question)}</p>
     ${context?`<details><summary>Context to add after students explain</summary><p>${e(context)}</p></details>`:""}
     <p>Once both sides have been heard, give your teacher a 30-second explanation. If the teacher is with another table, have someone other than the scribe ask the prompt and record that you checked together.</p>
     <div class="actions">${[['teacher','Teacher checked in'],['peer','We checked as a group']].map(([value,label])=>`<button type="button" id="checkpoint-${value}" class="btn alt compact" data-group="checkpoint" data-id="${c.id}" data-kind="${value}" aria-pressed="${state.checkpoint===value}">${label}</button>`).join("")}</div></section>`;
 }
-const teacherQuestions={
-  4:"Point to the part of the source that explains what the French fleet made possible. What could the fleet do that Washington’s army alone could not?",
-  8:"Which decision reopened the argument over slavery in the territories? How does that differ from an agreement that settled the question?",
-  12:"Where did the treaty permit new tracks? What did it protect, and what can the treaty tell us about whether it was enforced?",
-  18:"Ask someone to distinguish reform from relief. Which line in the law shows whose financial risk the program was designed to reduce?",
-  20:"Ask who issued the ruling and who carried it out at Little Rock. Have a student show the group the exact line that supports the distinction."
-};
+const checkpointPrompt=c=>window.HISTORY_CHECKPOINT_PROMPTS[c.id];
 const groupTicket=id=>window.HISTORY_GROUP_TICKETS?.[id]||window.HISTORY_EXTRAS.exit[id];
 let resetGroup=null;
+let resetStatus="";
 const groupStore=()=>saved.groups??(saved.groups={});
 const groupState=id=>groupStore()[id]??(groupStore()[id]={stage:0});
 function groupLanding(){
@@ -339,7 +344,7 @@ function groupPage(id,requested){
   const stage=Math.max(0,Math.min(Number.isInteger(requested)?requested:s.stage,s.stage,s.lastCheck?.passed?3:2));
   const instructions=groupStages[stage];
   const q=groupTicket(id);
-  const anchorQuestion=teacherQuestions[id]||"Ask someone who did not write the response to point to the exact source line, explain why it supports the group’s claim and name one thing the source cannot establish.";
+  const anchorQuestion=checkpointPrompt(c);
   const timing=["4–6 minutes","6–8 minutes","8–10 minutes","5–6 minutes"];
   const cues=`<div class="note"><h3>Table directions</h3><p>${e(instructions.voice)}</p></div>`;
   const buttons=`<nav class="stage-nav" aria-label="Group session steps">${groupStages.map((part,i)=>i===stage?`<span aria-current="step">${i+1}. ${part.title}</span>`:i<=s.stage&&(i<3||s.lastCheck?.passed)?`<a href="#group/${id}/${i}">${i+1}. ${part.title}</a>`:`<span>${i+1}. ${part.title}</span>`).join("")}</nav>`;
@@ -361,7 +366,6 @@ function groupPage(id,requested){
       <details ${s.sourceOpen?"open":""}><summary>Open all source lines</summary>${groupSource}</details>
       ${feedback}${s.lastCheck?note(e(s.lastCheck.message),s.lastCheck.passed?"good":"bad"):""}
       ${blackboard(c,{mode:"cite",selected:s.citation,open:!!s.lastCheck&&!s.lastCheck.passed&&s.citationMisses>=2})}
-      ${tableConfidence(id,s,true)}
       <div class="actions"><button class="btn" id="group-check" data-group="check" data-id="${id}">Check the response</button>${s.lastCheck?.passed?action(3,"Open the independent exit ticket").replace("data-group","id=\"group-final\" data-group"):""}<button class="btn alt" data-act="print">Print group response</button></div>`,
     ()=>`<h3>Private EOC exit ticket</h3><p>Close your notes. Use the new information below and work independently.</p><p>${e(q?.stem)}</p>
       <ol type="A">${q?.choices.map(x=>`<li>${e(x)}</li>`).join("")||""}</ol>
@@ -370,7 +374,7 @@ function groupPage(id,requested){
       ${s.complete?note('Group response saved. '+link("groups","Return to group sessions","alt"),"good"):""}`
   ];
   if(stage===3)return head(`Small-group review · SSUSH${id}`,"Answer on your own","Set aside the group discussion and use only this new question.",'<a class="breadcrumb" href="#groups">All group sessions</a>')+section(`<div class="reading">${panel(cues+responses[stage]())}</div>`);
-  return head(`Small-group review · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#groups">All group sessions</a>`)+section(`${buttons}<div class="layout"><div>${panel(`<span class="tag">${timing[stage]}</span><h2>${instructions.title}</h2>${cues}${responses[stage]()}`)}</div><aside>${panel(`<h3>Teacher at this table</h3><p>${stage===0?"Listen for a first guess tied to a clue. Ask quiet students what they noticed before the group settles on an explanation.":stage===1?"Ask the evidence lead to defend the selected line. Ask a second student to describe the alternative the group considered.":stage===2?"Ask the recorder to underline the reasoning sentence. If the response only restates a quote, ask, ‘What does that prove about your claim?’":e(anchorQuestion)}</p><p class="muted">Group responses stay in this browser. Print the last step if you need to collect them.</p>${s.prediction||s.stage?`<div class="actions"><button class="btn alt" data-group="reset" data-id="${id}">${resetGroup===id?"Confirm start over":"Start a new group here"}</button></div>${resetGroup===id?`<p role="status">Starting over clears this table’s saved response for this investigation.</p>`:""}`:""}`)}${panel(tableRoles(s,stage,id))}</aside></div>`);
+  return head(`Small-group review · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#groups">All group sessions</a>`)+section(`${stage===2?tableConfidence(id,s):""}${buttons}<div class="layout"><div>${panel(`<span class="tag">${timing[stage]}</span><h2>${instructions.title}</h2>${cues}${responses[stage]()}`)}</div><aside>${panel(`<h3>Teacher at this table</h3><p>${stage===0?"Listen for a first guess tied to a clue. Ask quiet students what they noticed before the group settles on an explanation.":stage===1?"Ask the evidence lead to defend the selected line. Ask a second student to describe the alternative the group considered.":stage===2?"Ask the recorder to underline the reasoning sentence. If the response only restates a quote, ask, ‘What does that prove about your claim?’":e(anchorQuestion)}</p><p class="muted">Group responses stay in this browser. Print the last step if you need to collect them.</p>${s.prediction||s.stage?`<div class="actions"><button class="btn alt" data-group="reset" data-id="${id}">${resetGroup===id?"Confirm start over":"Start a new group here"}</button></div>${resetGroup===id?`<p role="status">Starting over clears this table’s saved response for this investigation.</p>`:""}`:""}`)}${panel(tableRoles(s,stage,id))}</aside></div>`);
 }
 function soloPage(id){
   const c=find(id);if(!c)return missing();
@@ -554,7 +558,39 @@ root.addEventListener("play",event=>{
   if(!event.target.matches("video,audio"))return;
   root.querySelectorAll("video,audio").forEach(player=>{if(player!==event.target&&!player.paused)player.pause();});
 },true);
+function resetProgress(action){
+  const dialog=document.getElementById("reset-progress-dialog");
+  if(action==="open"){
+    dialog.showModal();
+    return;
+  }
+  if(action==="cancel"){
+    dialog.close();
+    return;
+  }
+  try{
+    localStorage.removeItem(key);
+    saved=initial();
+    flash=null;
+    resetGroup=null;
+    resetStatus="Progress cleared. This device is ready for a new class.";
+  }catch{
+    resetStatus="This browser could not clear the saved progress.";
+  }
+  dialog.close();
+  render({element:"reset-progress"});
+}
+window.addEventListener("storage",event=>{
+  if(event.key!==key||event.newValue!==null)return;
+  saved=initial();
+  flash=null;
+  resetGroup=null;
+  resetStatus="Progress cleared in another tab.";
+  go("progress");
+});
 root.addEventListener("click",event=>{
+  const reset=event.target.closest("button[data-reset-progress]");
+  if(reset){resetProgress(reset.dataset.resetProgress);return;}
   if(event.target.closest("button[data-chalk-source]")){
     const line=root.querySelector("button.source-line[aria-pressed=true]")||root.querySelector("button.source-line");
     if(line?.closest("details"))line.closest("details").open=true;
@@ -670,7 +706,7 @@ root.addEventListener("submit",event=>{
   document.getElementById("writing-feedback")?.scrollIntoView({block:"nearest"});
 });
 document.querySelector(".skip")?.addEventListener("click",event=>{event.preventDefault();root.focus();});
-window.addEventListener("hashchange",()=>{flash=null;resetGroup=null;render({focus:true});});
+window.addEventListener("hashchange",()=>{flash=null;resetGroup=null;resetStatus="";render({focus:true});});
 render();
 
 

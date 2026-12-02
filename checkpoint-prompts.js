@@ -1,0 +1,26 @@
+// Case-specific questions shared by the table checkpoint and Teacher Guide.
+window.HISTORY_CHECKPOINT_PROMPTS = {
+  "1": "Suppose the merchant already has an approved ship. Which rule can still stop the shipment, and where does the act say so?",
+  "2": "Which detail can you see in the Brookes plan, and which detail can you know only from Equiano's account?",
+  "3": "Which line would still matter if Parliament repealed a disputed tax? Explain why.",
+  "4": "If allied troops could close the land routes, what option could the French fleet still take away from Cornwallis?",
+  "5": "If two states were expected to contribute but one delayed, what could Congress do under each system?",
+  "6": "Would the same part of the message address a new colony and interference with an existing independent government? Point to both warnings.",
+  "7": "Which line addresses the signers' authority, and which addresses whether Cherokee people wanted the treaty?",
+  "8": "How did repeal reopen the question, and why did the new voting rule give rival groups a reason to move into Kansas?",
+  "9": "What would change for a person outside the places named in the proclamation? Point to the words that define its reach.",
+  "10": "If a state offers a full hearing but applies a rule unequally, which clause still matters, and why?",
+  "11": "What evidence would separate ordinary business growth from the restraint of trade described in the act?",
+  "12": "If the tracks are outside the reservation, which treaty provision could still matter, and what further evidence would you need?",
+  "13": "What does the caption tell you about the family's wages that the photograph alone cannot show?",
+  "14": "What does Roosevelt's message tell you about U.S. authority that a map of the canal cannot establish?",
+  "15": "Which detail makes the proposed alliance a threat involving American territory, and under what condition?",
+  "16": "Which detail shows work arranged in sequence, and what extra record would establish that production sped up?",
+  "17": "What pushed the family to leave, and what helped them keep going? Point to evidence for both parts.",
+  "18": "Which part of the law could help someone who lost a job, and which part might change that worker's future after retirement?",
+  "19": "Which words gave officials the power to exclude people, and what other records would establish how they used it?",
+  "20": "If the federal court orders stayed in place but no one enforced them, what could remain unchanged at Central High?",
+  "21": "Which part of the resolution goes beyond responding to an attack, and what can it tell you about troops sent later?",
+  "22": "What had the parties agreed to at Camp David, and what remained for negotiators to settle afterward?",
+  "23": "What is one claim the inaugural address supports about the moment itself, and what evidence would you want before making a wider claim about equality?"
+};

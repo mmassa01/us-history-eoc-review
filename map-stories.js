@@ -130,7 +130,7 @@ window.HISTORY_ART.push(...[
     "Basemap coastlines · Natural Earth"
   ],
   [
-    "https://www.loc.gov/resource/pga.01698/",
+    "https://tile.loc.gov/storage-services/service/pnp/pga/01600/01698v.jpg",
     "East Prospect of Philadelphia · Library of Congress"
   ],
   [
@@ -146,11 +146,11 @@ window.HISTORY_ART.push(...[
     "Zimmermann Telegram, 1917 · National Archives"
   ],
   [
-    "https://www.loc.gov/pictures/item/2017760335/",
+    "https://blogs.loc.gov/picturethis/2026/04/finding-pictures-arthur-rothsteins-photographic-legacy/",
     "Farmer and sons walking in a dust storm, 1936 · Arthur Rothstein, Library of Congress"
   ],
   [
-    "https://www.loc.gov/item/2017763106/",
-    "Dorothea Lange’s photograph and caption of an Oklahoma farm family, 1936 · Library of Congress"
+    "https://tile.loc.gov/storage-services/service/pnp/fsa/8b38000/8b38400/8b38486v.jpg",
+    "Dorothea Lange’s photograph of an Oklahoma farm family, 1936 · Library of Congress"
   ]
 ]);

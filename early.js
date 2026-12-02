@@ -69,7 +69,7 @@
         ["c", "Religious communities shaped much of New England's settlement. Shorter growing seasons and strong harbors supported trade, fishing, and shipbuilding. Indigenous alliances and trade coexisted with colonial expansion and warfare."],
         ["d", "Places such as New York and Pennsylvania combined fertile land, ports, religious diversity, and commercial settlement. Early diplomacy with Indigenous nations existed alongside pressure for land as settlement expanded."]
       ],
-      media: { url: "https://www.loc.gov/item/75693002/", title: "Explore the 1757 map of South Carolina and part of Georgia", kind: "document" }
+      media: { url: "https://tile.loc.gov/image-services/iiif/service:gmd:gmd391:g3910:g3910:ar151700/full/1500,/0/default.jpg", title: "Explore the 1757 map of South Carolina and part of Georgia", kind: "document" }
     },
     {
       id: 2,
@@ -139,7 +139,7 @@
         ["c", "During Salutary Neglect, British oversight and trade enforcement were often loose. Colonial town meetings and elected assemblies, such as Virginia's House of Burgesses, developed local governing habits despite limits on participation."],
         ["d", "The First Great Awakening brought itinerant ministers and religious revivals to multiple colonies. Shared meetings created connections while challenging established leaders and churches."]
       ],
-      media: { url: "https://www.loc.gov/pictures/item/2010643624/", title: "Examine the Brookes ship plan", kind: "document" }
+      media: { url: "https://tile.loc.gov/storage-services/service/pnp/cph/3a40000/3a44000/3a44200/3a44236v.jpg", title: "Examine the Brookes ship plan", kind: "document" }
     },
     {
       id: 3,
@@ -208,7 +208,7 @@
         ["b", "The Proclamation of 1763 restricted settlement west of the Appalachian boundary. The Stamp Act taxed printed materials, and the Intolerable Acts punished Massachusetts. The Sons and Daughters of Liberty used organizing and boycotts, while Committees of Correspondence spread information and coordinated action."],
         ["c", "Common Sense made a direct case for separation and republican government, widening the debate from resistance to British policies to independence."]
       ],
-      media: { url: "https://www.loc.gov/item/74693173/", title: "Explore a British map from the opening of the French and Indian War", kind: "document" }
+      media: { url: "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3300:g3300:np000009/full/1500,/0/default.jpg", title: "Explore a British map from the opening of the French and Indian War", kind: "document" }
     },
     {
       id: 4,

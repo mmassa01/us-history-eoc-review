@@ -10,7 +10,7 @@ window.HISTORY_CASES.push(
     ],
     source: {
       title: "Dorothea Lange’s photograph of an Oklahoma farm family (1936)",
-      url: "https://www.loc.gov/item/2017763106/",
+      url: "https://tile.loc.gov/storage-services/service/pnp/fsa/8b38000/8b38400/8b38486v.jpg",
       label: "Adapted from the photograph’s caption, Library of Congress",
       lines: [
         "Drought forced an Oklahoma farm family to leave its farm and head west with its children.",
@@ -233,7 +233,7 @@ window.HISTORY_CASES.push(
       ["c", "Connect Sputnik to U.S. investment in space technology and stronger federal support for science and mathematics education."]
     ],
     media: {
-      url: "https://crdl.usg.edu/record/ugabma_wsbn_wsbn40129",
+      url: "https://dlg.usg.edu/record/ugabma_wsbn_wsbn40129",
       title: "WSB-TV newsfilm of Eisenhower addressing the Little Rock crisis",
       kind: "video"
     }

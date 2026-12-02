@@ -114,7 +114,7 @@ window.HISTORY_CASES.push(...[
       ['d', 'Ellis Island in New York processed many European immigrants, including increasing numbers from Southern and Eastern Europe. Angel Island in California processed many Asian immigrants under restrictive policies, including Chinese exclusion. Immigrants provided labor, formed communities, influenced politics, and shaped culture.'],
       ['e', 'Workers formed unions to improve bargaining power. The American Federation of Labor organized mainly skilled workers in craft unions and sought concrete gains such as better pay, shorter hours, and safer conditions through bargaining and strikes.']
     ],
-    media: {url: 'https://www.loc.gov/item/96522217/', title: 'Watch workers operate Westinghouse coil-winding machines (1904)', kind: 'video'}
+    media: {url: 'https://tile.loc.gov/storage-services/service/mbrs/westhpp/1984/1984.mp4', title: 'Watch workers operate Westinghouse coil-winding machines (1904)', kind: 'video'}
   },
   {
     id: 12, title: 'What the Railroad Map Leaves Out',
@@ -165,7 +165,7 @@ window.HISTORY_CASES.push(...[
       'In Hine’s Tifton record, the family’s wages show why families might depend on children’s earnings. That information makes a stronger case for labor reform than simply describing the building. Reform had different effects across groups. While many organizers fought for worker protections and women’s voting rights, Jim Crow laws and violence continued to restrict Black Americans’ rights. Civil rights organizers formed the NAACP in 1909 to fight discrimination.'
     ],
     source: {
-      title: 'Lewis Hine’s caption for A family working in the Tifton Cotton Mill (1909)', url: 'https://www.loc.gov/item/2018674997/',
+      title: 'Lewis Hine’s caption for A family working in the Tifton Cotton Mill (1909)', url: 'https://tile.loc.gov/storage-services/service/pnp/nclc/01500/01580v.jpg',
       label: 'Adapted from the caption recorded by Lewis Hine for the National Child Labor Committee.',
       lines: ['The family moved from a farm about two years before Hine visited the mill.', 'The mother worked at home and in the mill, and several children worked or helped there.', 'The mother told Hine she earned $4.50 a week and the working children combined earned another $4.50.', 'The four youngest children were not yet working.']
     },
@@ -192,7 +192,7 @@ window.HISTORY_CASES.push(...[
       ['c', 'Plessy v. Ferguson upheld state-enforced segregation under “separate but equal,” giving constitutional cover to Jim Crow segregation. The NAACP organized public campaigns and legal challenges to racial discrimination.'],
       ['d', 'Initiative, referendum, recall, and direct election of senators gave voters more direct influence. Reformers pressed for labor protections. Conservation measures expanded managed forests and protected public lands, though lawmakers and reformers disagreed on how they should be used.']
     ],
-    media: {url: 'https://www.loc.gov/resource/nclc.01580/', title: 'Look closely at Hine’s Tifton mill family photograph', kind: 'document'}
+    media: {url: 'https://tile.loc.gov/storage-services/service/pnp/nclc/01500/01580v.jpg', title: 'Look closely at Hine’s Tifton mill family photograph', kind: 'document'}
   },
   {
     id: 14, title: 'A Shortcut and a Claim to Power',
@@ -228,7 +228,7 @@ window.HISTORY_CASES.push(...[
       ['a', 'The Spanish-American War led to U.S. control of Puerto Rico, Guam, and the Philippines. The Philippine-American War followed resistance to U.S. annexation. Supporters of imperialism emphasized markets and military presence. Critics emphasized self-government and the consent of the governed.'],
       ['b', 'The Roosevelt Corollary added a claimed U.S. right to police parts of the hemisphere to the Monroe Doctrine. U.S. support for Panamanian independence and acquisition of canal rights highlight the strategic and economic aims behind increased U.S. involvement in Latin America.']
     ],
-    media: {url: 'https://www.loc.gov/item/mp76000322/', title: 'Watch a ship transit the early Panama Canal, circa 1919', kind: 'video'}
+    media: {url: 'https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01903682/01903682.mp4', title: 'Watch a ship transit the early Panama Canal, circa 1919', kind: 'video'}
   },
   {
     id: 15, title: 'The Message That Made a Distant War Feel Close',
@@ -276,7 +276,7 @@ window.HISTORY_CASES.push(...[
       'When examining an image, ask what can actually be seen. Ford’s assembly-line photograph shows similar unfinished cars in a row. It is evidence of standardized production when read with how a moving line works. It cannot tell you who actually bought a car. A separate advertisement would show what sellers promised. Buyer records would test which groups could afford the product.'
     ],
     source: {
-      title: 'Library of Congress Ford assembly-line photograph and catalog record (around 1913)', url: 'https://www.loc.gov/item/2011661021/',
+      title: 'Library of Congress Ford assembly-line photograph and catalog record (around 1913)', url: 'https://tile.loc.gov/storage-services/service/pnp/cph/3a20000/3a20000/3a20500/3a20510r.jpg',
       label: 'Observation of the photograph and adapted information from its catalog record. The method pioneered in the 1910s shaped the 1920s economy.',
       lines: ['The image is a photograph of the Ford Motor Company’s Highland Park plant in Michigan.', 'Several unfinished Model T cars can be seen in sequence on the assembly line.', 'The catalog dates the photograph to around 1913.', 'The catalog identifies the setting as part of the U.S. automobile industry.']
     },
@@ -304,6 +304,6 @@ window.HISTORY_CASES.push(...[
       ['d', 'Radio networks and widely distributed films reached audiences in different regions with shared entertainment, advertising, stars, and news. Those media created common experiences even as Americans continued to disagree about politics and culture.'],
       ['e', 'Jazz developed in African American communities, including New Orleans, and spread with migration, touring, radio, and records. The Harlem Renaissance was a flowering of Black literature, music, and visual art. Writers such as Langston Hughes used work about Black experiences and American life to reach new audiences.']
     ],
-    media: {url: 'https://www.loc.gov/item/jukebox-188741/', title: 'Listen to a 1920 recording about the rise of jazz', kind: 'audio'}
+    media: {url: 'https://tile.loc.gov/storage-services/service/mbrsrs/mbrsjukebox/dlc_victor_18680_01_b24108_03/dlc_victor_18680_01_b24108_03.mp3', title: 'Listen to a 1920 recording about the rise of jazz', kind: 'audio'}
   }
 ]);

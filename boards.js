@@ -24,15 +24,15 @@ window.HISTORY_BOARD_PROMPTS = {
   4: [
     "You are briefing an allied officer before the Yorktown operation. Which part of the plan would you protect first if the other part were already in place? Use Washington's letter and the map to test both positions.",
     "Protect the land operation. Troops moving into Virginia could put pressure on Cornwallis's position and force him to defend it.",
-    "Protect access to the Chesapeake. French ships could make it harder for the British to receive relief or evacuate by water.",
+    "Protect allied control of the Chesapeake. French ships could make it harder for the British to receive relief or evacuate by water.",
     "Without allied ground troops, the fleet could restrict British movement without forcing a surrender on land. Without the fleet, ground pressure could leave Cornwallis options by water. Washington's letter establishes the combined plan, and the map helps explain its leverage.",
     "Use the line that puts the allied force and the French fleet in the same operation. Explain how the Chesapeake affected a British option."
   ],
   5: [
-    "Compare the two systems from the perspective of a state lawmaker and a member of Congress. Which change would each notice first when a national bill comes due?",
-    "A state lawmaker would notice a loss of control. The Articles left state legislatures in charge of levying the taxes for their assigned shares.",
-    "A member of Congress would notice a gain in ability to act. The Constitution let Congress levy and collect taxes to pay national expenses.",
-    "The country's need to pay its bills continued. The change was who could raise the money. If the question is how the Constitution responded to a national revenue weakness, the power to collect taxes directly is the clearest change.",
+    "A national creditor wants to understand why relying on state contributions made repayment uncertain. Which concern would you put first if the states generally agreed on the total amount owed? Use both documents to test your explanation.",
+    "The main risk was uneven collections. The Articles left each legislature to raise its state's share, so a few delayed contributions could leave a national shortfall.",
+    "The main risk was Congress's inability to collect from taxpayers on its own schedule. The Constitution gave it direct authority to raise revenue for a national bill.",
+    "The Articles divided responsibility across states, and Congress lacked its own power to collect the tax. The two arguments identify related risks. The documents establish who had authority. Payment records would show how often shortages or delays actually occurred.",
     "Put the line about taxes under the Articles beside the line about congressional power. Explain who gathers the revenue under each system."
   ],
   6: [
@@ -92,7 +92,7 @@ window.HISTORY_BOARD_PROMPTS = {
     "Find the caption line with both earnings amounts. Explain why the comparison is evidence about how much the children contributed."
   ],
   14: [
-    "Two exhibit labels pair the Panama Canal map with Roosevelt's 1904 message. Which label best explains the policy change, and what could the other label add?",
+    "A museum pairs a Panama Canal map with Roosevelt's 1904 message. Should its main label explain why the region mattered to the United States or what authority Roosevelt claimed there? Defend both choices and explain what each source can establish.",
     "The map and message help explain why stability in the region mattered to U.S. interests. A strategic route gave the United States a reason to pay attention to nearby countries.",
     "The message shows what new authority Roosevelt claimed. He argued that conditions in the hemisphere might justify U.S. intervention.",
     "A map can show the location of a strategic interest. The message is evidence of the broader claim to a policing role. The canal treaty and Corollary are distinct, and the existence of the canal does not prove that the Corollary applied only to Panama.",
@@ -113,7 +113,7 @@ window.HISTORY_BOARD_PROMPTS = {
     "Name the exact visible detail and the inference you draw from it. Avoid treating an inference about production speed as a number the photo provides."
   ],
   17: [
-    "A caption writer could tell this family's migration as a story about why they left or how they kept going. Which emphasis would you choose for an exhibit about the decision to migrate?",
+    "A museum wants visitors to understand why this family left and why the journey continued when money ran short. Which part of the story should the label lead with? Use a detail to defend each choice.",
     "Lead with drought. The caption gives the condition that made the family leave its Oklahoma farm.",
     "Lead with work and travel. Picking cotton to pay for food and gas shows how the family managed the trip and its setbacks.",
     "The caption distinguishes a cause from the experience that followed. Drought prompted the departure. Short-term work helped fund the trip, and the breakdown happened later. The starting point is essential when the claim is about why they left.",
@@ -134,7 +134,7 @@ window.HISTORY_BOARD_PROMPTS = {
     "For a claim about the legal mechanism, find the line granting exclusion authority. Connect it to removal without treating the order as a record of every later event."
   ],
   20: [
-    "Two students disagree about which action most directly changed what could happen at Central High. Which action would you emphasize if the question is how the students could actually enter?",
+    "A timeline has room for only one turning point at Central High. Would you feature the court orders or the enforcement order? Explain what each action changed and what would have remained unresolved without it.",
     "Emphasize the federal court orders. They established the requirement to desegregate and provided a legal obligation that officials could enforce.",
     "Emphasize Eisenhower's order. It made federal forces available when local resistance was preventing the court orders from taking effect.",
     "The court orders explain what the school was required to do. Eisenhower responded to obstruction by making federal forces available to enforce the order. A claim about how students could actually enter needs that enforcement link.",
