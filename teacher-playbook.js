@@ -32,7 +32,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
       [
         "8–20",
         "Source and debate",
-        "Listen for evidence on both sides. Visit tables that raise a hand or show red. Ask one student to cite a detail and another to explain its limit."
+        "Have students read the excerpt aloud by seat for three minutes. Listen for the named A and B defenses, then check in after the Scribe reads back both sides and the source limit."
       ],
       [
         "20–31",
@@ -64,7 +64,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
       [
         "10–28",
         "Source and debate",
-        "Visit tables that raise a hand or show red. Have the Skeptic defend the other reading, then use the case-specific prompt to test the evidence."
+        "Use the same 12-minute read, defend, question, and check-in sequence. Use the extra six minutes to compare the map or Case File Brief with what the source can establish."
       ],
       [
         "28–44",

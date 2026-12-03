@@ -95,7 +95,7 @@ function blackboard(c,{mode="teach",clue="",selected,wrong="",open=false,vote,di
   const how=`<p class="chalk-question">${e(think)}</p>`;
   const title=writing?"Connect the claim to a line":group?"Compare the explanations":visual.title;
   const pair=c.id%2?[option2,option1]:[option1,option2];
-  const discussion=`<p>Think privately first. Then defend both positions aloud. Cite a source line or detail for each side before choosing an explanation.</p>${how}<div class="chalk-debate" role="group" aria-label="Choose an explanation">${pair.map((claim,i)=>`<button type="button" id="debate-${i}" data-chalk-pick="${i}" data-chalk-case="${c.id}" aria-pressed="${vote===i}"><span aria-hidden="true">${"AB"[i]}</span>${e(claim)}</button>`).join("")}</div><p class="chalk-picked" ${voted?"":"hidden"}>Record your evidence and the strongest argument for the other side. You can compare your reasoning after the discussion checkpoint.</p>${reasoning}`;
+  const discussion=`<p>Read both interpretations now. After hearing the evidence for A and B, choose which one the source supports better.</p>${how}<div class="chalk-debate" role="group" aria-label="Choose an explanation">${pair.map((claim,i)=>`<button type="button" id="debate-${i}" data-chalk-pick="${i}" data-chalk-case="${c.id}" aria-pressed="${vote===i}"><span aria-hidden="true">${"AB"[i]}</span>${e(claim)}</button>`).join("")}</div><p class="chalk-picked" ${voted?"":"hidden"}>Record your evidence and the strongest argument for the other side. You can compare your reasoning after the discussion checkpoint.</p>${reasoning}`;
   const example=c.writing.evidence[0];
   const evidence=`<div class="chalk-evidence"><div><b>${Number.isInteger(selected)?`You chose Line ${selected+1}`:"Choose a line to cite"}</b><p>${e(Number.isInteger(selected)?c.source.lines[selected]:"Read the numbered lines and pick one detail that supports your point.")}</p></div><div><b>What your explanation needs</b><p>${e(lookFor)}</p></div></div><p class="chalk-question">Say why the detail matters in your own words. Then check your revised response.</p><details class="chalk-reveal"><summary>See a worked citation</summary><p><b>Claim.</b> ${e(c.writing.claim)}</p><p><b>Line ${example+1}.</b> ${e(c.source.lines[example])}</p><p><b>Reasoning.</b> ${e(c.writing.reason)}</p></details><button type="button" class="btn alt compact chalk-return" data-chalk-source>Back to source lines</button>`;
   const body=group?discussion:writing?evidence:`${wrong?`<p class="chalk-miss"><b>Your choice</b> ${e(wrong)}</p>`:""}${clue?`<p class="chalk-miss"><b>What to reconsider</b> ${e(clue)}</p>`:""}${study}${how}${reasoning}`;
@@ -117,13 +117,13 @@ function casePage(id,request){
   if(stage===3&&!r.first)return head(`Independent practice · SSUSH${id}`,"Apply it on your own","Use only the new information in this question.",'<a class="breadcrumb" href="#home">Investigations</a>')+section(`<div class="reading">${exitCheck(c,r)}</div>`);
   return head(`Investigation · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#era/${index}">${eras[index][0]}</a>`)+section(`${rail}<div class="layout"><div>${[briefing,investigate,writing,exitCheck][stage](c,r)}</div><aside>${panel(`<h3>Investigation question</h3><p>${e(c.question)}</p><p class="muted">Keep this question in mind as you read and write.</p>`)}${panel(`<h3>Source and standards</h3><p>${external(c.source.url,c.source.title)}</p><details><summary>What this standard covers</summary><ul>${c.elements.map(([letter,copy])=>`<li><b>SSUSH${c.id}${e(letter)}</b> ${e(copy)}</li>`).join("")}</ul></details>`)}</aside></div>`);
 }
-function caseBrief(c){
+function caseBrief(c,{group=false,practice=true}={}){
   const brief=window.HISTORY_CASE_BRIEFS[c.id];
-  return `<details class="context-brief"><summary>Context Connector: Open Case File Brief</summary>
+  return `<details class="context-brief"><summary>${group?"Context Connector: Open Case File Brief":"Open Case File Brief"}</summary>
     <p><b>This investigation.</b> ${e(brief.focus)}</p>
     <ul>${brief.connections.map(point=>`<li><b>${e(point.label)}.</b> ${e(point.text)}</li>`).join("")}</ul>
-    <p><b>Form A study topic.</b> ${e(brief.practiceTargets[0])}<br><b>Form B study topic.</b> ${e(brief.practiceTargets[1])}</p>
-    <p>The independent case check uses the source skill you practice in this investigation.</p></details>`;
+    ${practice?`<p><b>Optional EOC practice after this case.</b> These are online tests you can take after finishing the case.</p>
+    <ul><li><a href="#exam/a">Open Form A</a> · ${e(brief.practiceTargets[0])}</li><li><a href="#exam/b">Open Form B</a> · ${e(brief.practiceTargets[1])}</li></ul>`:""}</details>`;
 }
 function briefing(c,r){
   const asset=media[c.id];
@@ -432,16 +432,26 @@ function groupPage(id,requested){
   const action=(step,label)=>`<button class="btn" data-group="advance" data-id="${id}" data-step="${step}">${label}</button>`;
   const field=(id,label,placeholder,value)=>`<label class="form-label" for="${id}">${label}</label><textarea id="${id}" maxlength="4000" data-group-field="${id}" placeholder="${placeholder}">${e(value||"")}</textarea>`;
   const citation=Number.isInteger(s.citation)?`<div class="note"><b>Citing Line ${s.citation+1}.</b> ${e(c.source.lines[s.citation])}</div>`:"";
+  const readers=s.size===3?3:4;
+  const lines=c.source.lines.length;
+  const readingTurns=lines>=readers?Array.from({length:readers},(_,seat)=>{
+    const first=Math.floor(seat*lines/readers)+1;
+    const last=Math.floor((seat+1)*lines/readers);
+    return `Seat ${seat+1}: ${first===last?`line ${first}`:`lines ${first} to ${last}`}`;
+  }).join(" · "):"Go in seat order. If there are fewer lines than readers, split a longer line at a sentence or phrase so everyone reads.";
   const groupSource=`<div class="choices">${c.source.lines.map((v,i)=>`<button type="button" id="g-line-${i}" data-group="cite" data-id="${id}" data-index="${i}" class="source-line" aria-pressed="${s.citation===i}"><b>Line ${i+1}</b><span>${s.citation===i?`<mark>${e(v)}</mark>`:e(v)}</span></button>`).join("")}</div>`;
   const feedback=flash?note(flash.message,flash.kind):"";
   const restart=`<div class="actions group-session-controls">${stage>0?link("group/"+id+"/"+(stage===3?unlocked:stage-1),"Previous step","alt"):""}<button class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm start over":"Start over"}</button>${resetGroup===id?'<button class="btn alt" data-group="cancel-reset" data-id="'+id+'">Keep this work</button>':""}</div>${resetGroup===id?'<p role="status">Starting over clears the group work and saved digital exit ticket for this case in this browser.</p>':""}`;
   const responses=[
-    ()=>`${media[c.id]?.video?mediaFigure(media[c.id]):sourceImage(c)+(media[c.id]?.audio?feedbackAudio(media[c.id].audio):"")}${media[c.id]?.video&&!media[c.id].audio?"":`<p><b>${e(c.hook)}</b></p>`}${c.media?`<p>${external(c.media.url,c.media.title)}</p>`:""}${media[c.id]?.video&&!media[c.id].audio?"":`<details open><summary>Read the historical briefing</summary>${c.teach.map(line=>`<p>${e(line)}</p>`).join("")}</details>`}${caseBrief(c)}${field("prediction","Our first guess","We think… because we noticed…",s.prediction)}${feedback}<div class="actions">${action(1,"Discuss the source")}</div>`,
-    ()=>`<p>Start with one quiet minute to find evidence. Hear a defense of each interpretation, compare what the evidence can establish, and use the remaining time for the checkpoint.</p>
-      ${s.prediction?note("<b>Our first guess.</b> "+e(s.prediction)):""}<h3>${e(c.source.title)}</h3><p class="muted">${e(c.source.label)} · ${external(c.source.url,"Open the original source")}</p>${sourceImage(c)} ${id===14?'<figure class="original-source"><img src="media/panama-shortcut.jpg" alt="Model map showing where Panama lies between the Atlantic and Pacific, with Cape Horn marked at the southern tip of South America." loading="lazy"><figcaption>Model map. Locate Panama and Cape Horn, then compare what the map and Roosevelt’s message can establish.</figcaption></figure>':""}${groupSource}${citation}
+    ()=>`${media[c.id]?.video?mediaFigure(media[c.id]):sourceImage(c)+(media[c.id]?.audio?feedbackAudio(media[c.id].audio):"")}${media[c.id]?.video&&!media[c.id].audio?"":`<p><b>${e(c.hook)}</b></p>`}${c.media?`<p>${external(c.media.url,c.media.title)}</p>`:""}${media[c.id]?.video&&!media[c.id].audio?"":`<details open><summary>Read the historical briefing</summary>${c.teach.map(line=>`<p>${e(line)}</p>`).join("")}</details>`}${caseBrief(c,{group:true})}${field("prediction","Our first guess","We think… because we noticed…",s.prediction)}${feedback}<div class="actions">${action(1,"Discuss the source")}</div>`,
+    ()=>`<section aria-labelledby="source-purpose"><h3 id="source-purpose">Read to compare two interpretations</h3>
+      <p><b>Question:</b> ${e(c.question)} Use the source to decide which interpretation has stronger evidence and what the source leaves open.</p>
       ${blackboard(c,{mode:"discussion",vote:s.debate,open:true,discussed:!!s.checkpoint})}
-      ${field("discussion","Evidence for our position","Line ___ or the detail ___ supports our position because…",s.discussion)}
-      ${field("counterpoint","Strongest argument for the other position","The other position can point to ___, but this leaves ___ uncertain.",s.counterpoint)}
+      <ol class="source-discussion-steps">${window.HISTORY_SOURCE_DISCUSSION.map(([time,step,direction])=>`<li><b>${e(time)} min · ${e(step)}</b><br>${e(direction)}</li>`).join("")}</ol>
+      <p class="muted">In a 90-minute class, use up to six extra minutes to compare the map or Case File Brief with what the source can establish.</p>${caseBrief(c,{group:true,practice:false})}</section>
+      ${s.prediction?note("<b>Our first guess.</b> "+e(s.prediction)):""}<h3>${e(c.source.title)}</h3><p class="muted">${e(c.source.label)} · ${external(c.source.url,"Open the original source")}</p>${sourceImage(c)} ${id===14?'<figure class="original-source"><img src="media/panama-shortcut.jpg" alt="Model map showing where Panama lies between the Atlantic and Pacific, with Cape Horn marked at the southern tip of South America." loading="lazy"><figcaption>Model map. Locate Panama and Cape Horn, then compare what the map and Roosevelt’s message can establish.</figcaption></figure>':""}<p class="reading-turns"><strong>Reading turns:</strong> ${e(readingTurns)}. Read all lines aloud in order. Select a line to cite after you decide which interpretation to defend.</p>${groupSource}${citation}
+      ${field("discussion","Lead Scribe notes: evidence for our chosen position","Interpretation ___ is supported by line(s) or detail(s) ___ because…",s.discussion)}
+      ${field("counterpoint","Lead Scribe notes: evidence for the other position","Interpretation ___ can point to ___, but the source leaves ___ uncertain.",s.counterpoint)}
       ${groupCheckpoint(c,s,anchorQuestion)}${feedback}<div class="actions">${action(2,"Write the group response")}</div>`,
     ()=>`<p><strong>${e(c.writing.prompt)}</strong></p><p>Use your own words to explain what the selected line shows. Put <b>Line ${Number.isInteger(s.citation)?s.citation+1:"#"} </b>in your paragraph.</p>${citation}
       ${field("paragraph","Our shared paragraph","Our claim is… Line … shows… This matters because…",s.paragraph)}<p class="muted">The check verifies length, the selected source line, and whether the paragraph names it. Read the reasoning together to check that it connects the evidence to the claim.</p>

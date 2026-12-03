@@ -1,8 +1,14 @@
 window.HISTORY_GROUP_ROLES = [
-  ["Evidence Hunter","Read the exact line number or source detail aloud. Explain what it shows."],
-  ["Skeptic","Argue for the other explanation using something from the source."],
-  ["Context Connector","Name what the source leaves unanswered and ask a question about that gap."],
-  ["Lead Scribe","Record both sides. Then write and read back the group's claim, evidence, and reasoning."]
+  ["Evidence Hunter","Read your chunk aloud. Share the strongest evidence for Interpretation A and explain what it shows."],
+  ["Skeptic","Read your chunk aloud. Share the strongest evidence for Interpretation B and explain what it shows."],
+  ["Context Connector","Read your chunk aloud. After both sides speak, ask what the source leaves unanswered."],
+  ["Lead Scribe","Run the laptop, read your chunk aloud, and take notes as each side speaks. Read both sides back before the checkpoint."]
+];
+window.HISTORY_SOURCE_DISCUSSION = [
+  ["0–3","Read the source aloud","Read one chunk per seat in order, including the Lead Scribe. Everyone follows the full excerpt."],
+  ["3–6","Make both cases","Evidence Hunter, give the strongest detail for A. Skeptic, give the strongest detail for B. Use the full excerpt and any map shown. Lead Scribe, note both details as you hear them."],
+  ["6–9","Name what’s still open","Context Connector, ask what the source cannot settle and what other evidence would help. Lead Scribe, note that limit."],
+  ["9–12","Read back and check in","Lead Scribe, read back both sides and the limit. The table checks the notes, chooses the stronger interpretation, and selects one source line to cite. Flag the teacher or do the group checkpoint."]
 ];
 window.HISTORY_CLASSROOM_DIRECTIONS = [
   {
@@ -11,7 +17,7 @@ window.HISTORY_CLASSROOM_DIRECTIONS = [
   },
   {
     "title": "Discuss the source",
-    "voice": "Take a quiet minute with the source. Evidence Hunter, read a line and defend your interpretation. Skeptic, defend the other one with a detail. Context Connector, ask what the source still leaves open. Lead Scribe, record the evidence on both sides. Then raise a hand to flag your teacher or do the checkpoint as a group."
+    "voice": "Start with the question and both interpretations. Take turns reading the excerpt aloud, including the Lead Scribe. Follow the four discussion steps on screen. Use the evidence from the full excerpt to decide what the source supports and what it leaves open."
   },
   {
     "title": "Write the group response",
