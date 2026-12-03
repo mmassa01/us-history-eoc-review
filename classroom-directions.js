@@ -7,11 +7,11 @@ window.HISTORY_GROUP_ROLES = [
 window.HISTORY_CLASSROOM_DIRECTIONS = [
   {
     "title": "Watch and notice",
-    "voice": "Start with the image or clip. Each person names a clue and makes a first guess. Assign roles by seat. If you have three people, combine Context Connector and Lead Scribe. Scribe, record the group's first explanation before you open the source."
+    "voice": "Choose your roles by seat first. The Lead Scribe runs the shared laptop, including Play and Discuss the source. If you have three people, combine Context Connector and Lead Scribe. Then watch or read the opening clue. Take turns naming one detail. Lead Scribe, type the table's first guess below before you open the source."
   },
   {
     "title": "Discuss the source",
-    "voice": "Take a quiet minute with the source. Evidence Hunter, read a line and defend your interpretation. Skeptic, defend the other one with a detail. Context Connector, ask what the source still leaves open. Scribe, record the evidence on both sides. Then raise a hand to flag your teacher or do the checkpoint as a group."
+    "voice": "Take a quiet minute with the source. Evidence Hunter, read a line and defend your interpretation. Skeptic, defend the other one with a detail. Context Connector, ask what the source still leaves open. Lead Scribe, record the evidence on both sides. Then raise a hand to flag your teacher or do the checkpoint as a group."
   },
   {
     "title": "Write the group response",

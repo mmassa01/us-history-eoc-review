@@ -282,7 +282,7 @@ function teacherSchedule(length){
 function teachers(){
   const launch=panel(`<h2>Two-minute first-day launch</h2><p>Read this aloud once students can see their seat numbers.</p><ol class="teacher-launch">
     ${teacherPlaybook.launch.map(([time,words])=>`<li><b>${e(time)}</b> ${e(words)}</li>`).join("")}</ol>`);
-  const pacing=panel(`<h2>Pacing and circulation</h2><p>Start the private exit ticket at <b>minute 31</b> in a 45-minute period and <b>minute 44</b> in a 90-minute block. Use Step 4 on the group screen or the day sheet’s direct ticket link to start on time if a table is still writing.</p><p>Table signals are visible on each group’s own screen. Ask students to clear a signal after a visit and raise a hand if they need you again. On a shared device, use Start a new group when handing off the case.</p>
+  const pacing=panel(`<h2>Pacing and circulation</h2><p>Start the private exit ticket at <b>minute 31</b> in a 45-minute period and <b>minute 44</b> in a 90-minute block. Use Step 4 on the group screen or the day sheet’s direct ticket link to start on time if a table is still writing.</p><p>Table signals are visible on each group’s own screen. Ask students to clear a signal after a visit and raise a hand if they need you again. On a shared device, students answer privately on paper. Use Start a new group to clear the draft and digital ticket for that case, or <a href="#progress">My progress → Reset Progress</a> to clear the entire review before a new class.</p>
     ${teacherSchedule(45)}${teacherSchedule(90)}<p>${e(teacherPlaybook.practiceNote)}</p>`);
   const printing=panel(`<h2>Teacher print views</h2><p>Use the one-page day sheet while circulating. The master reference covers all 23 standards and the diagnostic and practice-form keys.</p>
     <form id="teacher-day-form" class="teacher-picker">
@@ -401,14 +401,15 @@ function groupPage(id,requested){
   const unlocked=Math.min(s.stage,2);
   const lastStep=s.lastStep===3||s.stage===3?3:
     Number.isInteger(s.lastStep)?Math.max(0,Math.min(s.lastStep,unlocked)):unlocked;
-  if (!Number.isInteger(requested)&&(s.stage||s.lastStep||s.prediction||s.complete)){
+  const savedTicket=saved.tickets?.[id];
+  if (!Number.isInteger(requested)&&(s.stage||s.lastStep||s.prediction||s.complete||savedTicket?.first||savedTicket?.reason||Number.isInteger(savedTicket?.answer))){
     return head(`Small-group review · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#groups">All group sessions</a>`)+
       section(`<div class="reading">${panel(`<h2>Which group is using this device?</h2>
       <p>This case has saved work on this device. Continue with the same group or start from Step 1 for a new group.</p>
       <div class="actions">${link("group/"+id+"/"+lastStep,"Resume saved session")}
       <button type="button" class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm new group":"Start a new group"}</button>
       ${resetGroup===id?`<button type="button" class="btn alt" data-group="cancel-reset" data-id="${id}">Keep this work</button>`:""}
-      </div>${resetGroup===id?'<p role="status">Starting a new group clears this case’s group draft on this device. Personal exit tickets stay saved.</p>':""}`)}</div>`);
+      </div>${resetGroup===id?'<p role="status">Starting a new group clears the group work and saved digital exit ticket for this case in this browser.</p>':""}`)}</div>`);
   }
   const stage=requested===3?3:Math.max(0,Math.min(Number.isInteger(requested)?requested:0,unlocked));
   if (s.lastStep!==stage) {
@@ -433,7 +434,7 @@ function groupPage(id,requested){
   const citation=Number.isInteger(s.citation)?`<div class="note"><b>Citing Line ${s.citation+1}.</b> ${e(c.source.lines[s.citation])}</div>`:"";
   const groupSource=`<div class="choices">${c.source.lines.map((v,i)=>`<button type="button" id="g-line-${i}" data-group="cite" data-id="${id}" data-index="${i}" class="source-line" aria-pressed="${s.citation===i}"><b>Line ${i+1}</b><span>${s.citation===i?`<mark>${e(v)}</mark>`:e(v)}</span></button>`).join("")}</div>`;
   const feedback=flash?note(flash.message,flash.kind):"";
-  const restart=`<div class="actions group-session-controls">${stage>0?link("group/"+id+"/"+(stage===3?unlocked:stage-1),"Previous step","alt"):""}<button class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm start over":"Start over"}</button>${resetGroup===id?'<button class="btn alt" data-group="cancel-reset" data-id="'+id+'">Keep this work</button>':""}</div>${resetGroup===id?'<p role="status">Starting over clears this table’s work for this investigation. Private tickets stay saved.</p>':""}`;
+  const restart=`<div class="actions group-session-controls">${stage>0?link("group/"+id+"/"+(stage===3?unlocked:stage-1),"Previous step","alt"):""}<button class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm start over":"Start over"}</button>${resetGroup===id?'<button class="btn alt" data-group="cancel-reset" data-id="'+id+'">Keep this work</button>':""}</div>${resetGroup===id?'<p role="status">Starting over clears the group work and saved digital exit ticket for this case in this browser.</p>':""}`;
   const responses=[
     ()=>`${media[c.id]?.video?mediaFigure(media[c.id]):sourceImage(c)+(media[c.id]?.audio?feedbackAudio(media[c.id].audio):"")}${media[c.id]?.video&&!media[c.id].audio?"":`<p><b>${e(c.hook)}</b></p>`}${c.media?`<p>${external(c.media.url,c.media.title)}</p>`:""}${media[c.id]?.video&&!media[c.id].audio?"":`<details open><summary>Read the historical briefing</summary>${c.teach.map(line=>`<p>${e(line)}</p>`).join("")}</details>`}${caseBrief(c)}${field("prediction","Our first guess","We think… because we noticed…",s.prediction)}${feedback}<div class="actions">${action(1,"Discuss the source")}</div>`,
     ()=>`<p>Start with one quiet minute to find evidence. Hear a defense of each interpretation, compare what the evidence can establish, and use the remaining time for the checkpoint.</p>
@@ -450,12 +451,13 @@ function groupPage(id,requested){
       <p>Keep working on your draft or open the independent exit ticket when your teacher calls time. Your paragraph stays saved for later.</p><div class="actions"><button class="btn" id="group-check" data-group="check" data-id="${id}">Check the response</button>${action(3,"Open the independent exit ticket").replace("data-group","id=\"group-final\" data-group")}<button class="btn alt" data-group="download" data-id="${id}">Download paragraph (.txt)</button><button class="btn alt" data-group="print-response" data-id="${id}">Print group response</button></div>`,
     ()=>`<h3>Private EOC exit ticket</h3>${!s.lastCheck?.passed?'<p class="note">You can take the ticket now. If your group wants to finish its earlier work later, use Previous step.</p>':""}<p>Close your notes. Use the new information below and work independently.</p>${ticketMap(q)}<p>${e(q?.stem)}</p>
       <ol type="A">${q?.choices.map(x=>`<li>${e(x)}</li>`).join("")||""}</ol>
-      <p>On a shared screen, write your answer and one reason privately on paper. On your own device, submit the ticket below.</p>
-      <div class="actions">${link(`solo/${id}`,"Open individual exit ticket","alt")}<button class="btn alt" data-group="complete" data-id="${id}" ${s.complete?"disabled":""}>${s.complete?"Group session completed":"Mark group session complete"}</button></div>
+      <div class="note"><b>Shared laptop: write privately on paper.</b> Each person records a letter and one reason. Lead Scribe, mark the session complete when everyone has finished writing.</div>
+      <div class="actions"><button class="btn" data-group="complete" data-id="${id}" ${s.complete?"disabled":""}>${s.complete?"Group session completed":"Mark group session complete"}</button></div>
+      <details><summary>Using your own device?</summary><p>Open the digital ticket in your own browser. It saves one answer per case in that browser.</p>${link(`solo/${id}`,"Open the digital ticket on your own device","alt")}</details>
       ${s.complete?note('Group response saved. '+link("groups","Return to group sessions","alt"),"good"):""}`
   ];
   if(stage===3)return head(`Small-group review · SSUSH${id}`,"Answer on your own","Set aside the group discussion and use only this new question.",'<a class="breadcrumb" href="#groups">All group sessions</a>')+section(`${buttons}${restart}<div class="reading">${panel(`<span class="tag">${timing}</span>`+cues+responses[stage]())}</div>`);
-  return head(`Small-group review · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#groups">All group sessions</a>`)+section(`${buttons}${restart}${stage===1||stage===2?tableConfidence(id,s):""}<div class="layout"><div>${panel(`<span class="tag">${timing}</span><h2>${instructions.title}</h2>${cues}${responses[stage]()}`)}</div><aside>${panel(`<h3>Teacher at this table</h3><p>${stage===0?"Listen for a first guess tied to a clue. Ask quiet students what they noticed before the group settles on an explanation.":stage===1?"Ask the evidence lead to defend the selected line. Ask a second student to describe the alternative the group considered.":stage===2?"Ask the recorder to underline the reasoning sentence. If the response only restates a quote, ask, ‘What does that prove about your claim?’":e(anchorQuestion)}</p><p class="muted">Group responses save in this browser. Download or print the paragraph from Step 3 to collect a copy.</p>`)}${panel(tableRoles(s,stage,id))}</aside></div>`);
+  return head(`Small-group review · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#groups">All group sessions</a>`)+section(`${buttons}${restart}${stage===1||stage===2?tableConfidence(id,s):""}<div class="layout"><div>${panel(`<span class="tag">${timing}</span><h2>${instructions.title}</h2>${stage===0?tableRoles(s,stage,id):""}${cues}${responses[stage]()}`)}</div><aside>${panel(`<h3>Teacher at this table</h3><p>${stage===0?"Listen for a first guess tied to a clue. Ask quiet students what they noticed before the group settles on an explanation.":stage===1?"Ask the Evidence Hunter to defend the selected line. Ask the Skeptic to describe the alternative the group considered.":stage===2?"Ask the Lead Scribe to underline the reasoning sentence. If the response only restates a quote, ask, ‘What does that prove about your claim?’":e(anchorQuestion)}</p><p class="muted">Group responses save in this browser. Download or print the paragraph from Step 3 to collect a copy.</p>`)}${stage>0?panel(tableRoles(s,stage,id)):""}</aside></div>`);
 }
 function soloPage(id){
   const c=find(id);if(!c)return missing();
@@ -470,7 +472,11 @@ function handleGroup(button){
   if(button.dataset.group!=="reset")resetGroup=null;
   switch(button.dataset.group){
     case "reset":
-      if(resetGroup===id){delete groupStore()[id];resetGroup=null;persist();go(`group/${id}/0`);return;}
+      if(resetGroup===id){
+        delete groupStore()[id];
+        if(saved.tickets)delete saved.tickets[id];
+        resetGroup=null;persist();go(`group/${id}/0`);return;
+      }
       resetGroup=id;render({element:"group-reset"});return;
     case "cancel-reset":
       render({element:"group-reset"});return;

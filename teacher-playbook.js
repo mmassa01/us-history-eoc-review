@@ -6,7 +6,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
     ],
     [
       "0:30–1:00",
-      "Open today’s group case. Everyone names one clue. During the debate, defend both readings and flag me when you have evidence for each. Rotate roles one seat before you write."
+      "Lead Scribe, take the shared laptop and open today’s group case. Everyone names one clue. During the debate, defend both readings and flag me when you have evidence for each. Rotate roles one seat before you write."
     ],
     [
       "1:00–1:30",
