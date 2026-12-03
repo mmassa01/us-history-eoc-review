@@ -10,7 +10,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
     ],
     [
       "1:00–1:30",
-      "During discussion or writing, choose red if you need help with evidence, yellow if you want a quick check, or green if you can defend your claim. Leave the signal visible while you work. Raise your hand for a visit."
+      "During discussion or writing, choose red if you need help with evidence, yellow if you want a quick check, or green if you can defend your claim. Raise your hand for a visit and clear the signal after we talk."
     ],
     [
       "1:30–2:00",
@@ -42,7 +42,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
       [
         "31–37",
         "Private exit ticket",
-        "Call notes away at minute 31. Open the direct ticket link if groups are still writing. Collect one answer and one reason per student."
+        "Call notes away at minute 31. Use Step 4 or the direct ticket link if groups are still writing. Collect one answer and one reason per student."
       ],
       [
         "37–45",
@@ -74,7 +74,7 @@ window.HISTORY_TEACHER_PLAYBOOK = {
       [
         "44–52",
         "Private exit ticket",
-        "Call notes away at minute 44. Use the direct ticket link if needed. Collect one answer and one reason per student."
+        "Call notes away at minute 44. Use Step 4 or the direct ticket link if needed. Collect one answer and one reason per student."
       ],
       [
         "52–66",

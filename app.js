@@ -282,7 +282,7 @@ function teacherSchedule(length){
 function teachers(){
   const launch=panel(`<h2>Two-minute first-day launch</h2><p>Read this aloud once students can see their seat numbers.</p><ol class="teacher-launch">
     ${teacherPlaybook.launch.map(([time,words])=>`<li><b>${e(time)}</b> ${e(words)}</li>`).join("")}</ol>`);
-  const pacing=panel(`<h2>Pacing and circulation</h2><p>Start the private exit ticket at <b>minute 31</b> in a 45-minute period and <b>minute 44</b> in a 90-minute block. Use the direct ticket link in your day sheet to start on time if a table is still writing.</p><p>Table signals are visible on each group’s own screen. Ask groups to raise a hand for a visit and scan the screens as you circulate.</p>
+  const pacing=panel(`<h2>Pacing and circulation</h2><p>Start the private exit ticket at <b>minute 31</b> in a 45-minute period and <b>minute 44</b> in a 90-minute block. Use Step 4 on the group screen or the day sheet’s direct ticket link to start on time if a table is still writing.</p><p>Table signals are visible on each group’s own screen. Ask students to clear a signal after a visit and raise a hand if they need you again. On a shared device, use Start a new group when handing off the case.</p>
     ${teacherSchedule(45)}${teacherSchedule(90)}<p>${e(teacherPlaybook.practiceNote)}</p>`);
   const printing=panel(`<h2>Teacher print views</h2><p>Use the one-page day sheet while circulating. The master reference covers all 23 standards and the diagnostic and practice-form keys.</p>
     <form id="teacher-day-form" class="teacher-picker">
@@ -360,12 +360,18 @@ function tableRoles(state,stage,id){
 }
 function tableConfidence(id,state){
   return `<section class="table-signal" aria-label="Table confidence"><h3>Signal your confidence</h3>
-    <p>Show this signal on your table’s screen. If you need the teacher now, raise a hand. Keep comparing evidence while you wait.</p>
+    <p>Show this signal on your table’s screen. Raise a hand if you need a visit. Clear the signal after your check-in. Each step starts with a blank signal.</p>
     <p class="confidence-light" role="status" data-color="${e(state.confidence||"")}"><strong>${state.confidence?e(state.confidence.toUpperCase()):"Choose a signal"}</strong>${state.confidence?`<span>${e(confidenceLabels[state.confidence].split(" · ")[1])}</span>`:""}</p>
-    <div class="signal-choices" role="group" aria-label="Choose a confidence signal">${Object.entries(confidenceLabels).map(([color,label])=>`<button type="button" id="signal-${color}" data-group="confidence" data-id="${id}" data-color="${color}" aria-pressed="${state.confidence===color}">${e(label)}</button>`).join("")}</div></section>`;
+    <div class="signal-choices" role="group" aria-label="Choose a confidence signal">${Object.entries(confidenceLabels).map(([color,label])=>`<button type="button" id="signal-${color}" data-group="confidence" data-id="${id}" data-color="${color}" aria-pressed="${state.confidence===color}">${e(label)}</button>`).join("")}</div>
+    <div class="actions"><button type="button" class="btn alt compact" id="clear-confidence" data-group="clear-confidence" data-id="${id}" ${state.confidence?"":"disabled"}>Clear signal</button></div></section>`;
 }
-function readyForCheckpoint(state){
-  return Number.isInteger(state.debate)&&Number.isInteger(state.citation)&&!!state.discussion?.trim()&&!!state.counterpoint?.trim();
+function checkpointNeeds(state){
+  return [
+    !Number.isInteger(state.debate)&&"Choose the interpretation your table is defending.",
+    !Number.isInteger(state.citation)&&"Select a source line to cite.",
+    !state.discussion?.trim()&&"Record the evidence for your position.",
+    !state.counterpoint?.trim()&&"Record the strongest evidence for the other position."
+  ].filter(Boolean);
 }
 function groupCheckpoint(c,state,question){
   const context=window.HISTORY_CASE_BRIEFS?.[c.id]?.teacherCue;
@@ -383,7 +389,7 @@ const groupStore=()=>saved.groups??(saved.groups={});
 const groupState=id=>groupStore()[id]??(groupStore()[id]={stage:0});
 function groupLanding(){
   const mapCases=[1,14,15,17];
-  return `<div class="groups-banner"><div class="wrap"><p class="eyebrow">Teacher setup · Student-led review</p><h1>Small-group review</h1><p>One screen per group. Set aside 35 minutes in a 45-minute period or 50 minutes in a 90-minute block and give everyone a way to write a private exit answer.</p><ol class="session-process"><li>Watch and notice</li><li>Discuss the source</li><li>Write together</li><li>Answer on your own</li></ol></div></div>`+section(`<div class="layout"><div><h2>Choose a session</h2><div class="group-grid">${groupAnchors.map((id,i)=>{const c=find(id),s=groupStore()[id];return `<a class="card" href="#group/${id}"><img src="${e(illustration(eraArt[i]))}" alt="" width="720" height="360"><div class="info"><small>${eras[i][0]} · ${eras[i][4]}% of EOC points</small><h3>${e(c.title)}</h3><p>${e(c.question)}</p><div class="line">${s?.complete?"Completed · Open response":s?.stage?"Resume session":"Open session"}</div></div></a>`;}).join("")}</div><section class="section"><h2>Investigations with animated maps</h2><div class="group-grid">${mapCases.map(id=>{const c=find(id);const asset=media[id];return `<a class="card" href="#group/${id}"><img src="${e(asset.poster)}" alt="" width="720" height="360" loading="lazy"><div class="info"><small>SSUSH${id}</small><h3>${e(c.title)}</h3><p>${e(c.question)}</p><div class="line">Open group investigation</div></div></a>`;}).join("")}</div></section><p class="note">Want a different standard? Open any era and choose <b>Run as a group</b> beside its investigation.</p></div><aside>${panel(`<h3>Before students start</h3><ol><li>Seat groups of 3–4 and open one session per table.</li><li>Assign the on-screen roles by seat. Three-person groups combine Context Connector and Lead Scribe. Rotate seats’ roles before writing.</li><li>Visit red tables first, then yellow. Use the on-screen checkpoint after discussion and collect the independent exit tickets.</li></ol><p>Transitions wait for the group. Each step has written directions. The case briefings include their original media and transcripts.</p>`)}</aside></div>`);
+  return `<div class="groups-banner"><div class="wrap"><p class="eyebrow">Teacher setup · Student-led review</p><h1>Small-group review</h1><p>One screen per group. Set aside 35 minutes in a 45-minute period or 50 minutes in a 90-minute block and give everyone a way to write a private exit answer.</p><ol class="session-process"><li>Watch and notice</li><li>Discuss the source</li><li>Write together</li><li>Answer on your own</li></ol></div></div>`+section(`<div class="layout"><div><h2>Choose a session</h2><div class="group-grid">${groupAnchors.map((id,i)=>{const c=find(id),s=groupStore()[id];return `<a class="card" href="#group/${id}"><img src="${e(illustration(eraArt[i]))}" alt="" width="720" height="360"><div class="info"><small>${eras[i][0]} · ${eras[i][4]}% of EOC points</small><h3>${e(c.title)}</h3><p>${e(c.question)}</p><div class="line">${s?.complete?"Completed · Open response":s?.stage||s?.prediction||s?.lastStep?"Open saved session":"Open session"}</div></div></a>`;}).join("")}</div><section class="section"><h2>Investigations with animated maps</h2><div class="group-grid">${mapCases.map(id=>{const c=find(id);const asset=media[id];return `<a class="card" href="#group/${id}"><img src="${e(asset.poster)}" alt="" width="720" height="360" loading="lazy"><div class="info"><small>SSUSH${id}</small><h3>${e(c.title)}</h3><p>${e(c.question)}</p><div class="line">Open group investigation</div></div></a>`;}).join("")}</div></section><p class="note">Want a different standard? Open any era and choose <b>Run as a group</b> beside its investigation.</p></div><aside>${panel(`<h3>Before students start</h3><ol><li>Seat groups of 3–4 and open one session per table.</li><li>Assign the on-screen roles by seat. Three-person groups combine Context Connector and Lead Scribe. Rotate seats’ roles before writing.</li><li>Visit red tables first, then yellow. Use the on-screen checkpoint after discussion and collect the independent exit tickets.</li></ol><p>Transitions wait for the group. Each step has written directions. The case briefings include their original media and transcripts.</p>`)}</aside></div>`);
 }
 function ticketMap(q){
   if(!q?.routes)return "";
@@ -392,7 +398,25 @@ function ticketMap(q){
 function groupPage(id,requested){
   const c=find(id);if(!c)return missing();
   const s=groupState(id);
-  const stage=Math.max(0,Math.min(Number.isInteger(requested)?requested:s.stage,s.stage,s.lastCheck?.passed?3:2));
+  const unlocked=Math.min(s.stage,2);
+  const lastStep=s.lastStep===3||s.stage===3?3:
+    Number.isInteger(s.lastStep)?Math.max(0,Math.min(s.lastStep,unlocked)):unlocked;
+  if (!Number.isInteger(requested)&&(s.stage||s.lastStep||s.prediction||s.complete)){
+    return head(`Small-group review · SSUSH${id}`,c.title,c.question,`<a class="breadcrumb" href="#groups">All group sessions</a>`)+
+      section(`<div class="reading">${panel(`<h2>Which group is using this device?</h2>
+      <p>This case has saved work on this device. Continue with the same group or start from Step 1 for a new group.</p>
+      <div class="actions">${link("group/"+id+"/"+lastStep,"Resume saved session")}
+      <button type="button" class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm new group":"Start a new group"}</button>
+      ${resetGroup===id?`<button type="button" class="btn alt" data-group="cancel-reset" data-id="${id}">Keep this work</button>`:""}
+      </div>${resetGroup===id?'<p role="status">Starting a new group clears this case’s group draft on this device. Personal exit tickets stay saved.</p>':""}`)}</div>`);
+  }
+  const stage=requested===3?3:Math.max(0,Math.min(Number.isInteger(requested)?requested:0,unlocked));
+  if (s.lastStep!==stage) {
+    if (s.signalStep!==stage) delete s.confidence;
+    s.lastStep=stage;
+    if (s.stage===3) s.stage=2;
+    persist();
+  }
   const instructions=groupStages[stage];
   const q=groupTicket(id);
   const anchorQuestion=checkpointPrompt(c);
@@ -403,13 +427,13 @@ function groupPage(id,requested){
     return (end-start)+" min in a "+period+"-minute class";
   }).join(" · ");
   const cues=`<div class="note"><h3>Table directions</h3><p>${e(instructions.voice)}</p></div>`;
-  const buttons=`<nav class="stage-nav" aria-label="Group session steps">${groupStages.map((part,i)=>i===stage?`<span aria-current="step">${i+1}. ${part.title}</span>`:i<=s.stage&&(i<3||s.lastCheck?.passed)?`<a href="#group/${id}/${i}">${i+1}. ${part.title}</a>`:`<span>${i+1}. ${part.title}</span>`).join("")}</nav>`;
+  const buttons=`<nav class="stage-nav" aria-label="Group session steps">${groupStages.map((part,i)=>i===stage?`<span aria-current="step">${i+1}. ${part.title}</span>`:i===3||i<=unlocked?`<a href="#group/${id}/${i}">${i+1}. ${part.title}</a>`:`<span>${i+1}. ${part.title}</span>`).join("")}</nav>`;
   const action=(step,label)=>`<button class="btn" data-group="advance" data-id="${id}" data-step="${step}">${label}</button>`;
   const field=(id,label,placeholder,value)=>`<label class="form-label" for="${id}">${label}</label><textarea id="${id}" maxlength="4000" data-group-field="${id}" placeholder="${placeholder}">${e(value||"")}</textarea>`;
   const citation=Number.isInteger(s.citation)?`<div class="note"><b>Citing Line ${s.citation+1}.</b> ${e(c.source.lines[s.citation])}</div>`:"";
   const groupSource=`<div class="choices">${c.source.lines.map((v,i)=>`<button type="button" id="g-line-${i}" data-group="cite" data-id="${id}" data-index="${i}" class="source-line" aria-pressed="${s.citation===i}"><b>Line ${i+1}</b><span>${s.citation===i?`<mark>${e(v)}</mark>`:e(v)}</span></button>`).join("")}</div>`;
   const feedback=flash?note(flash.message,flash.kind):"";
-  const restart=`<div class="actions group-session-controls">${stage>0?link("group/"+id+"/"+(stage-1),"Previous step","alt"):""}<button class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm start over":"Start over"}</button>${resetGroup===id?'<button class="btn alt" data-group="cancel-reset" data-id="'+id+'">Keep this work</button>':""}</div>${resetGroup===id?'<p role="status">Starting over clears this table’s work for this investigation. Private tickets stay saved.</p>':""}`;
+  const restart=`<div class="actions group-session-controls">${stage>0?link("group/"+id+"/"+(stage===3?unlocked:stage-1),"Previous step","alt"):""}<button class="btn alt" data-group="reset" data-id="${id}" id="group-reset">${resetGroup===id?"Confirm start over":"Start over"}</button>${resetGroup===id?'<button class="btn alt" data-group="cancel-reset" data-id="'+id+'">Keep this work</button>':""}</div>${resetGroup===id?'<p role="status">Starting over clears this table’s work for this investigation. Private tickets stay saved.</p>':""}`;
   const responses=[
     ()=>`${media[c.id]?.video?mediaFigure(media[c.id]):sourceImage(c)+(media[c.id]?.audio?feedbackAudio(media[c.id].audio):"")}${media[c.id]?.video&&!media[c.id].audio?"":`<p><b>${e(c.hook)}</b></p>`}${c.media?`<p>${external(c.media.url,c.media.title)}</p>`:""}${media[c.id]?.video&&!media[c.id].audio?"":`<details open><summary>Read the historical briefing</summary>${c.teach.map(line=>`<p>${e(line)}</p>`).join("")}</details>`}${caseBrief(c)}${field("prediction","Our first guess","We think… because we noticed…",s.prediction)}${feedback}<div class="actions">${action(1,"Discuss the source")}</div>`,
     ()=>`<p>Start with one quiet minute to find evidence. Hear a defense of each interpretation, compare what the evidence can establish, and use the remaining time for the checkpoint.</p>
@@ -423,8 +447,8 @@ function groupPage(id,requested){
       <details ${s.sourceOpen?"open":""}><summary>Open all source lines</summary>${groupSource}</details>
       ${feedback}<div id="group-writing-feedback" tabindex="-1">${s.lastCheck?note(e(s.lastCheck.message),s.lastCheck.passed?"good":"bad"):""}</div>
       ${blackboard(c,{mode:"cite",selected:s.citation,open:!!s.lastCheck&&!s.lastCheck.passed&&s.citationMisses>=2})}
-      <div class="actions"><button class="btn" id="group-check" data-group="check" data-id="${id}">Check the response</button>${s.lastCheck?.passed?action(3,"Open the independent exit ticket").replace("data-group","id=\"group-final\" data-group"):""}<button class="btn alt" data-group="download" data-id="${id}">Download paragraph (.txt)</button><button class="btn alt" data-group="print-response" data-id="${id}">Print group response</button></div>`,
-    ()=>`<h3>Private EOC exit ticket</h3><p>Close your notes. Use the new information below and work independently.</p>${ticketMap(q)}<p>${e(q?.stem)}</p>
+      <p>Keep working on your draft or open the independent exit ticket when your teacher calls time. Your paragraph stays saved for later.</p><div class="actions"><button class="btn" id="group-check" data-group="check" data-id="${id}">Check the response</button>${action(3,"Open the independent exit ticket").replace("data-group","id=\"group-final\" data-group")}<button class="btn alt" data-group="download" data-id="${id}">Download paragraph (.txt)</button><button class="btn alt" data-group="print-response" data-id="${id}">Print group response</button></div>`,
+    ()=>`<h3>Private EOC exit ticket</h3>${!s.lastCheck?.passed?'<p class="note">You can take the ticket now. If your group wants to finish its earlier work later, use Previous step.</p>':""}<p>Close your notes. Use the new information below and work independently.</p>${ticketMap(q)}<p>${e(q?.stem)}</p>
       <ol type="A">${q?.choices.map(x=>`<li>${e(x)}</li>`).join("")||""}</ol>
       <p>On a shared screen, write your answer and one reason privately on paper. On your own device, submit the ticket below.</p>
       <div class="actions">${link(`solo/${id}`,"Open individual exit ticket","alt")}<button class="btn alt" data-group="complete" data-id="${id}" ${s.complete?"disabled":""}>${s.complete?"Group session completed":"Mark group session complete"}</button></div>
@@ -476,26 +500,33 @@ function handleGroup(button){
     case "advance":{
       const step=Number(button.dataset.step);
       const issue=step===1&&!s.prediction?.trim()?"Record your group’s first guess before moving on.":
-        step===2&&!readyForCheckpoint(s)?"Choose an interpretation and a source line. Record the evidence on both sides.":
+        step===2&&checkpointNeeds(s).length?checkpointNeeds(s).join(" "):
         step===2&&!s.checkpoint?"Complete the teacher or peer checkpoint before writing.":
-        step===3&&!s.lastCheck?.passed?"Check your paragraph before moving on.":
-        step===3&&!s.confidence?"Choose a red, yellow, or green confidence signal first.":"";
-      if(!issue){s.stage=Math.max(s.stage,step);persist();go(`group/${id}/${step}`);return;}
+        "";
+      if(!issue){if(step<3)s.stage=Math.max(s.stage,step);persist();go(`group/${id}/${step}`);return;}
       announce("bad",issue);break;
     }
     case "size":
       s.size=button.dataset.size==="3"?3:4;flash=null;break;
-    case "checkpoint":
-      if(!readyForCheckpoint(s)){announce("bad","First choose your position and source line, then record the best evidence on each side.");break;}
+    case "checkpoint":{
+      const missing=checkpointNeeds(s);
+      if(missing.length){announce("bad",missing.join(" "));break;}
       s.checkpoint=button.dataset.kind==="teacher"?"teacher":"peer";
       announce("good","Checkpoint recorded. Read the blackboard reasoning or continue to writing.");
       break;
+    }
     case "confidence":
       if(Object.hasOwn(confidenceLabels,button.dataset.color)){
         s.confidence=button.dataset.color;
+        s.signalStep=s.lastStep;
         flash=null;
       }
       break;
+    case "clear-confidence":
+      delete s.confidence;
+      delete s.signalStep;
+      flash=null;
+      persist();render({element:"signal-red"});return;
     case "cite":
       if(getRoute()[2]==="1"||getRoute()[2]===undefined&&s.stage===1)delete s.checkpoint;
       s.sourceOpen=!!button.closest("details");s.citation=Number(button.dataset.index);s.lastCheck=null;s.complete=false;flash=null;break;
@@ -755,7 +786,7 @@ root.addEventListener("input",event=>{
       if(reveal){reveal.hidden=true;reveal.open=false;}
       root.querySelectorAll("[data-group=checkpoint]").forEach(control=>control.setAttribute("aria-pressed","false"));
     }
-    if(field==="paragraph"){state.lastCheck=null;state.complete=false;document.querySelector("#group-writing-feedback")?.replaceChildren();document.querySelector("#group-final")?.remove();document.querySelector(".stage-nav a[href$='/3']")?.remove();} persist();return;} if(event.target.id!=="draft"&&event.target.id!=="reason")return;
+    if(field==="paragraph"){state.lastCheck=null;state.complete=false;document.querySelector("#group-writing-feedback")?.replaceChildren();} persist();return;} if(event.target.id!=="draft"&&event.target.id!=="reason")return;
   const r=record(event.target.form.dataset.id);
   r[event.target.id]=event.target.value;
   if(!r.first&&r.writing?.passed&&!writingCurrent(r)){
